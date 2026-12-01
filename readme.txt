@@ -1,12 +1,12 @@
 ﻿=== WP GPX Maps – GPX, FIT & KML maps with elevation profile ===
 
 Contributors: bastianonm, Stephan Klein, Michel Selerin, TosattoSimonePio, Kniebremser
-Donate link: https://github.com/sponsors/bastianonm
+Donate link: https://ko-fi.com/devfarm
 Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.16.01
+Stable tag: 1.16.02
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,7 +85,7 @@ A separate add-on for sites whose readers go out on the routes. The free plugin 
 * Questions and bug reports: the [support forum](https://wordpress.org/support/plugin/wp-gpx-maps/).
 * Development, issues and pull requests: [GitHub](https://github.com/devfarm-it/wp-gpx-maps).
 * Translations: [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/wp-gpx-maps/).
-* Support the development: [GitHub Sponsors](https://github.com/sponsors/bastianonm).
+* Support the development: [Ko-fi](https://ko-fi.com/devfarm).
 
 Icons made by [Freepik](https://www.freepik.com/) from [www.flaticon.com](https://www.flaticon.com/), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
@@ -192,6 +192,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 7. The GPX Map block in the block editor: live preview and options in the sidebar.
 
 == Changelog ==
+
+= 1.16.02 =
+* Change: the "Support the development" links go to Ko-fi
 
 = 1.16.01 =
 * Fix: the GPX Map box of the WP Travel Engine trip editor no longer overflows the sidebar of the block editor (shorter labels for the Map tab position)

@@ -157,7 +157,7 @@ run the [readme-assets](.github/workflows/readme-assets.yml) workflow by hand.
 
 - Bugs and ideas: [Discussions](https://github.com/devfarm-it/wp-gpx-maps/discussions) and issues.
 - Pull requests are welcome. Run the checks above and add a test file to `dev/gpx` when you change how tracks are read.
-- Support the development: [GitHub Sponsors](https://github.com/sponsors/bastianonm).
+- Support the development: [Ko-fi](https://ko-fi.com/devfarm).
 
 ## License
 

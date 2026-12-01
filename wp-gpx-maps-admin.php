@@ -296,7 +296,7 @@ function wpgpxmaps_support_box() {
 		<?php esc_html_e( 'WP GPX Maps is free and open source.', 'wp-gpx-maps' ); ?>
 		<a href="<?php echo esc_url( WPGPXMAPS_REVIEW_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Leave a review', 'wp-gpx-maps' ); ?></a>
 		&middot;
-		<a href="https://github.com/sponsors/bastianonm" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support the development', 'wp-gpx-maps' ); ?></a>
+		<a href="https://ko-fi.com/devfarm" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support the development', 'wp-gpx-maps' ); ?></a>
 		<?php if ( ! wpgpxmaps_pro_active() ) : ?>
 			&middot;
 			<a href="<?php echo esc_url( wpgpxmaps_pro_url( 'settings' ) ); ?>" target="_blank" rel="noopener noreferrer"><strong><?php esc_html_e( 'WP GPX Maps Pro is coming: get notified', 'wp-gpx-maps' ); ?></strong></a>

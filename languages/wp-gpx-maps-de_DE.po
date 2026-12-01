@@ -846,8 +846,8 @@ msgid "Start"
 msgstr "Start"
 
 #: wp-gpx-maps-help.php:24
-msgid "Sponsor on GitHub"
-msgstr "Auf GitHub sponsern"
+msgid "Support it on Ko-fi"
+msgstr "Auf Ko-fi unterstützen"
 
 #: wp-gpx-maps-help.php:23
 msgid ""
