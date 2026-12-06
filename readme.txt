@@ -6,7 +6,7 @@ Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.16.02
+Stable tag: 1.17.00
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -147,7 +147,7 @@ The complete list with the current defaults is in **Settings > WP GPX Maps > Hel
 
 = What happens with very large GPX files? =
 
-The plugin skips points closer than 10 meters (`pointsoffset`) and can keep about 200 points for the map and the chart, then caches the result, so even long tracks load fast.
+The plugin reads GPX files point by point, without loading the whole file in memory, and caches the result. On the map and the chart it keeps a point every 10 meters (`pointsoffset`), and at most 10,000 points: a trip of thousands of kilometres (a motorbike tour, a long bike-packing trip, a whole Camino) keeps a point every few hundred meters, so the page stays fast. Distance, climbing and the other statistics are computed on all the points read; a single track keeps at most 50,000 of them, thinned by distance.
 
 = How do I keep many GPX files organized? =
 
@@ -192,6 +192,11 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 7. The GPX Map block in the block editor: live preview and options in the sidebar.
 
 == Changelog ==
+
+= 1.17.00 =
+* Fix: very long tracks (thousands of kilometres, hundreds of thousands of points) no longer run out of PHP memory: GPX files are read point by point, and a track keeps at most 50,000 points, thinned by distance
+* Change: the map and the chart show at most 10,000 points of a track, so long trips load fast; distance and climbing are still computed on all the points
+* New filters wpgpxmaps_max_track_points and wpgpxmaps_max_map_points
 
 = 1.16.02 =
 * Change: the "Support the development" links go to Ko-fi
@@ -570,6 +575,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 * nextgen gallery display bug fixes
 
 == Upgrade Notice ==
+
+= 1.17.00 =
+Very long trips (thousands of kilometres) now work and load fast.
 
 = 1.16.00 =
 Map and elevation profile on WP Travel Engine trip pages, from a GPX, FIT, TCX or KML file.
