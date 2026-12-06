@@ -47,6 +47,130 @@ function wpgpxmaps_rawPoint( $lat, $lon, $ele = 0, $time = null, $speed = 0, $hr
 }
 
 /**
+ * Points of one track, collected by the readers with a maximum (very long trips, e.g. a 13,000 km motorbike tour
+ * recorded every second, have hundreds of thousands of points and would use more PHP memory than most sites have).
+ * Below the maximum every point is kept. Above it the points are thinned by distance: only points at least $spacing
+ * meters from the previous kept point stay, $spacing doubling until they fit, and the last point is always kept.
+ * Readers add points with $track[] = point, like an array.
+ */
+class WPGPXMaps_Track_Collector implements ArrayAccess, Countable {
+
+	private $points  = array();
+	private $max     = 50000;
+	private $spacing = 0.0;
+	private $since   = 0.0;
+	private $last    = null;
+	private $tail    = null;
+
+	public function __construct( $max ) {
+		$this->max = max( 1000, (int) $max );
+	}
+
+	public function add( $p ) {
+		if ( null === $this->last ) {
+			$this->points[] = $p;
+			$this->last     = $p;
+			return;
+		}
+		$this->since += wpgpxmaps_pointDistance( $this->last, $p );
+		$this->last   = $p;
+		if ( $this->since >= $this->spacing ) {
+			$this->points[] = $p;
+			$this->since    = 0.0;
+			$this->tail     = null;
+			if ( count( $this->points ) > $this->max ) {
+				$this->thin();
+			}
+		} else {
+			$this->tail = $p;
+		}
+	}
+
+	/* Keep about half of the maximum: points at least $spacing meters apart */
+	private function thin() {
+		if ( $this->spacing <= 0 ) {
+			$length = 0.0;
+			for ( $i = 1, $n = count( $this->points ); $i < $n; $i++ ) {
+				$length += wpgpxmaps_pointDistance( $this->points[ $i - 1 ], $this->points[ $i ] );
+			}
+			$this->spacing = max( 1.0, $length / ( $this->max / 2 ) );
+		} else {
+			$this->spacing *= 2;
+		}
+		$kept  = array( $this->points[0] );
+		$since = 0.0;
+		$last  = count( $this->points ) - 1;
+		for ( $i = 1; $i <= $last; $i++ ) {
+			$since += wpgpxmaps_pointDistance( $this->points[ $i - 1 ], $this->points[ $i ] );
+			if ( $since >= $this->spacing || $i === $last ) {
+				$kept[] = $this->points[ $i ];
+				$since  = 0.0;
+			}
+		}
+		$this->points = $kept;
+		$this->since  = 0.0;
+	}
+
+	/* The kept points, the last point of the track included */
+	public function points() {
+		$points = $this->points;
+		if ( null !== $this->tail ) {
+			$points[] = $this->tail;
+		}
+		return $points;
+	}
+
+	#[\ReturnTypeWillChange]
+	public function count() {
+		return count( $this->points ) + ( null === $this->tail ? 0 : 1 );
+	}
+
+	#[\ReturnTypeWillChange]
+	public function offsetSet( $offset, $value ) {
+		$this->add( $value );
+	}
+
+	#[\ReturnTypeWillChange]
+	public function offsetExists( $offset ) {
+		return isset( $this->points[ $offset ] );
+	}
+
+	#[\ReturnTypeWillChange]
+	public function offsetGet( $offset ) {
+		return isset( $this->points[ $offset ] ) ? $this->points[ $offset ] : null;
+	}
+
+	#[\ReturnTypeWillChange]
+	public function offsetUnset( $offset ) {
+		unset( $this->points[ $offset ] );
+	}
+}
+
+/**
+ * A new collector for the points of a track.
+ */
+function wpgpxmaps_trackCollector() {
+	/**
+	 * Filters the maximum number of points read from one track. Longer tracks are thinned by distance.
+	 *
+	 * @param int $max Points, 50,000 by default.
+	 */
+	return new WPGPXMaps_Track_Collector( (int) apply_filters( 'wpgpxmaps_max_track_points', 50000 ) );
+}
+
+/**
+ * Distance in meters between two raw points, on the ground (no elevation): used only to thin long tracks.
+ */
+function wpgpxmaps_pointDistance( $a, $b ) {
+	$lat1 = deg2rad( $a['lat'] );
+	$lat2 = deg2rad( $b['lat'] );
+	$dlat = $lat2 - $lat1;
+	$dlon = deg2rad( $b['lon'] - $a['lon'] );
+	$h    = sin( $dlat / 2 ) * sin( $dlat / 2 ) + cos( $lat1 ) * cos( $lat2 ) * sin( $dlon / 2 ) * sin( $dlon / 2 );
+	return 2 * 6369628.75 * atan2( sqrt( $h ), sqrt( max( 0, 1 - $h ) ) );
+}
+
+/**
  * Seconds since 1970 (with hundredths) of an ISO 8601 date, or null.
  */
 function wpgpxmaps_parseTime( $value ) {
@@ -73,6 +197,9 @@ function wpgpxmaps_readTracks( $filePath ) {
 
 	if ( "PK\x03\x04" === substr( $head, 0, 4 ) ) {
 		$xml = wpgpxmaps_loadKmz( $filePath );
+	} elseif ( class_exists( 'XMLReader' ) && 'gpx' === wpgpxmaps_xmlRootName( $filePath ) ) {
+		/* GPX files can be very large: read them point by point instead of loading the whole document */
+		return wpgpxmaps_readGpxFile( $filePath );
 	} else {
 		$xml = wpgpxmaps_loadXmlFile( $filePath );
 	}
@@ -119,6 +246,136 @@ function wpgpxmaps_loadKmz( $filePath ) {
 	return false === $kml ? false : @simplexml_load_string( $kml, 'SimpleXMLElement', LIBXML_NONET );
 }
 
+/**
+ * Local name of the root element of an XML file (lowercase), or '' when it can't be read.
+ */
+function wpgpxmaps_xmlRootName( $filePath ) {
+	$reader = new XMLReader();
+	if ( ! @$reader->open( $filePath, null, LIBXML_NONET ) ) {
+		return '';
+	}
+	$name = '';
+	while ( @$reader->read() ) {
+		if ( XMLReader::ELEMENT === $reader->nodeType ) {
+			$name = strtolower( $reader->localName );
+			break;
+		}
+	}
+	$reader->close();
+	return $name;
+}
+
+/**
+ * GPX read point by point with XMLReader: same result as wpgpxmaps_readGpx() without the whole document in memory.
+ * One track for every trk (segments joined); without tracks, the route (Garmin route points first).
+ *
+ * @return array|false Array of tracks, false when the file is not valid XML.
+ */
+function wpgpxmaps_readGpxFile( $filePath ) {
+
+	$reader = new XMLReader();
+	if ( ! @$reader->open( $filePath, null, LIBXML_NONET ) ) {
+		return false;
+	}
+
+	$previous = libxml_use_internal_errors( true );
+	$tracks   = array();
+	$track    = null;
+	$rpt      = wpgpxmaps_trackCollector();
+	$rtept    = wpgpxmaps_trackCollector();
+	$hasTrk   = false;
+	$ok       = $reader->read();
+
+	while ( $ok ) {
+		if ( XMLReader::ELEMENT === $reader->nodeType ) {
+			$name = $reader->localName;
+			if ( 'trk' === $name ) {
+				if ( null !== $track ) {
+					$tracks[] = $track->points();
+				}
+				$track  = wpgpxmaps_trackCollector();
+				$hasTrk = true;
+			} elseif ( 'trkpt' === $name || 'rpt' === $name || 'rtept' === $name ) {
+				$node = @$reader->expand();
+				if ( $node instanceof DOMElement ) {
+					$point = wpgpxmaps_gpxPoint( $node, 'trkpt' === $name );
+					if ( 'trkpt' === $name && null !== $track ) {
+						$track[] = $point;
+					} elseif ( 'rpt' === $name ) {
+						$rpt[] = $point;
+					} elseif ( 'rtept' === $name ) {
+						$rtept[] = $point;
+					}
+				}
+				$ok = $reader->next();
+				continue;
+			}
+		}
+		$ok = $reader->read();
+	}
+
+	$errors = libxml_get_errors();
+	libxml_clear_errors();
+	libxml_use_internal_errors( $previous );
+	$reader->close();
+
+	/* Not valid XML: same result as before with SimpleXML, the file can't be read */
+	foreach ( $errors as $error ) {
+		if ( LIBXML_ERR_FATAL === $error->level ) {
+			return false;
+		}
+	}
+
+	if ( null !== $track ) {
+		$tracks[] = $track->points();
+	}
+	if ( $hasTrk ) {
+		return $tracks;
+	}
+	if ( count( $rpt ) ) {
+		return array( $rpt->points() );
+	}
+	if ( count( $rtept ) ) {
+		return array( $rtept->points() );
+	}
+	return array();
+}
+
+/**
+ * Raw point of a GPX trkpt / rtept element. Extensions (heart rate, temperature, cadence) only for track points.
+ */
+function wpgpxmaps_gpxPoint( $node, $extensions ) {
+	$values = array(
+		'ele'   => 0,
+		'time'  => null,
+		'speed' => 0,
+	);
+	$ext    = array(
+		'hr'    => 0,
+		'atemp' => 0,
+		'cad'   => 0,
+	);
+	foreach ( $node->childNodes as $child ) {
+		if ( XML_ELEMENT_NODE !== $child->nodeType ) {
+			continue;
+		}
+		if ( 'ele' === $child->localName || 'speed' === $child->localName ) {
+			$values[ $child->localName ] = trim( $child->textContent );
+		} elseif ( 'time' === $child->localName ) {
+			$values['time'] = wpgpxmaps_parseTime( $child->textContent );
+		} elseif ( $extensions && 'extensions' === $child->localName ) {
+			/* The namespace prefix depends on the device/app (ns3: Garmin, gpxtpx: Strava, none...): first non-zero value */
+			foreach ( $child->getElementsByTagName( '*' ) as $element ) {
+				$name = $element->localName;
+				if ( isset( $ext[ $name ] ) && 0 == $ext[ $name ] && is_numeric( trim( $element->textContent ) ) ) {
+					$ext[ $name ] = (float) $element->textContent;
+				}
+			}
+		}
+	}
+	return wpgpxmaps_rawPoint( $node->getAttribute( 'lat' ), $node->getAttribute( 'lon' ), $values['ele'], $values['time'], $values['speed'], $ext['hr'], $ext['atemp'], $ext['cad'] );
+}
+
 function wpgpxmaps_readGpx( $gpx ) {
 
 	$tracks = array();
@@ -142,7 +399,7 @@ function wpgpxmaps_readGpx( $gpx ) {
 		$trk->registerXPathNamespace( 'b', 'http://www.topografix.com/GPX/1/1' );
 
 		$trkpts = $trk->xpath( '//trkpt | //a:trkpt | //b:trkpt' );
-		$track  = array();
+		$track  = wpgpxmaps_trackCollector();
 
 		foreach ( is_array( $trkpts ) ? $trkpts : array() as $trkpt ) {
 
@@ -163,7 +420,7 @@ function wpgpxmaps_readGpx( $gpx ) {
 			$track[] = wpgpxmaps_rawPoint( $trkpt['lat'], $trkpt['lon'], $trkpt->ele, wpgpxmaps_parseTime( $trkpt->time ), $trkpt->speed, $hr, $atemp, $cad );
 		}
 
-		$tracks[] = $track;
+		$tracks[] = $track->points();
 	}
 
 	if ( $nodes ) {
@@ -178,11 +435,11 @@ function wpgpxmaps_readGpx( $gpx ) {
 		$nodes = $gpx->xpath( '//rtept | //a:rtept | //b:rtept' );
 	}
 
-	$track = array();
+	$track = wpgpxmaps_trackCollector();
 	foreach ( is_array( $nodes ) ? $nodes : array() as $rtept ) {
 		$track[] = wpgpxmaps_rawPoint( $rtept['lat'], $rtept['lon'], $rtept->ele );
 	}
-	return $track ? array( $track ) : array();
+	return count( $track ) ? array( $track->points() ) : array();
 }
 
 /**
@@ -220,7 +477,7 @@ function wpgpxmaps_readTcx( $xml ) {
 
 	foreach ( array( 'Activity', 'Course' ) as $tag ) {
 		foreach ( $doc->getElementsByTagNameNS( '*', $tag ) as $container ) {
-			$track = array();
+			$track = wpgpxmaps_trackCollector();
 			foreach ( $container->getElementsByTagNameNS( '*', 'Trackpoint' ) as $trackpoint ) {
 				$v = wpgpxmaps_domValues( $trackpoint );
 				if ( ! isset( $v['LatitudeDegrees'], $v['LongitudeDegrees'] ) ) {
@@ -238,8 +495,8 @@ function wpgpxmaps_readTcx( $xml ) {
 					$cad
 				);
 			}
-			if ( $track ) {
-				$tracks[] = $track;
+			if ( count( $track ) ) {
+				$tracks[] = $track->points();
 			}
 		}
 	}
@@ -257,7 +514,7 @@ function wpgpxmaps_readKml( $xml ) {
 
 	foreach ( $xpath->query( '//*[local-name()="LineString" or local-name()="Track"]' ) as $node ) {
 
-		$track = array();
+		$track = wpgpxmaps_trackCollector();
 
 		if ( 'LineString' === $node->localName ) {
 			foreach ( $node->getElementsByTagNameNS( '*', 'coordinates' ) as $coordinates ) {
@@ -282,8 +539,8 @@ function wpgpxmaps_readKml( $xml ) {
 			}
 		}
 
-		if ( $track ) {
-			$tracks[] = $track;
+		if ( count( $track ) ) {
+			$tracks[] = $track->points();
 		}
 	}
 	return $tracks;
@@ -341,7 +598,7 @@ function wpgpxmaps_readFit( $filePath ) {
 
 	$size  = strlen( $data );
 	$pos   = 0;
-	$track = array();
+	$track = wpgpxmaps_trackCollector();
 
 	/* Several FIT files can be chained in one file */
 	while ( $pos + 12 <= $size && '.FIT' === substr( $data, $pos + 8, 4 ) ) {
@@ -452,7 +709,7 @@ function wpgpxmaps_readFit( $filePath ) {
 		$pos = $end + 2;
 	}
 
-	return $track ? array( $track ) : array();
+	return count( $track ) ? array( $track->points() ) : array();
 }
 
 /**
@@ -510,6 +767,22 @@ function wpgpxmaps_buildPoints( $tracks, $gpxOffset, $distancetype ) {
 	 * @param float $threshold Meters, 5 by default.
 	 */
 	$climbThreshold = max( 0, (float) apply_filters( 'wpgpxmaps_climb_threshold', 5 ) );
+
+	/**
+	 * Filters the maximum number of points of a track drawn on the map and the chart. A longer track keeps a point every
+	 * (length / maximum) meters instead of every $gpxOffset meters, so a trip of thousands of kilometres stays fast.
+	 * Distance, climbing and the other statistics are computed on all the points.
+	 *
+	 * @param int $max Points, 10,000 by default.
+	 */
+	$maxPoints = max( 100, (int) apply_filters( 'wpgpxmaps_max_map_points', 10000 ) );
+	$length    = 0.0;
+	foreach ( $tracks as $track ) {
+		for ( $i = 1, $n = count( $track ); $i < $n; $i++ ) {
+			$length += wpgpxmaps_pointDistance( $track[ $i - 1 ], $track[ $i ] );
+		}
+	}
+	$gpxOffset = max( (float) $gpxOffset, $length / $maxPoints );
 
 	foreach ( $tracks as $track ) {
 
