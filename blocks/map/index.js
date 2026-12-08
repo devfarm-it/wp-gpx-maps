@@ -254,7 +254,8 @@
 				] ),
 				toggle( 'waypoints', __( 'Show waypoints' ) ),
 				toggle( 'zoomonscrollwheel', __( 'Zoom with the mouse wheel' ) ),
-				toggle( 'download', __( 'GPX download link' ) )
+				toggle( 'download', __( 'GPX download link' ) ),
+				text( 'maxpoints', __( 'Most points drawn per file' ), __( 'Empty = 10000. Higher values follow very long tracks more closely but load slower.' ) )
 			),
 			el(
 				PanelBody,

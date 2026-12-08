@@ -35,6 +35,7 @@ function wpgpxmaps_block_options() {
 		'exaggeration'     => 'wpgpxmaps_terrain_exaggeration',
 		'pitch'            => '',
 		'bearing'          => '',
+		'maxpoints'        => '',
 		'kmmarkers'        => 'wpgpxmaps_map_km_markers',
 		'startend'         => 'wpgpxmaps_map_hide_start_end',
 		'fadeedges'        => 'wpgpxmaps_fade_edges',

@@ -24,6 +24,7 @@
 		"exaggeration": { "type": "string" },
 		"pitch": { "type": "string" },
 		"bearing": { "type": "string" },
+		"maxpoints": { "type": "string" },
 		"kmmarkers": { "type": "string" },
 		"startend": { "type": "boolean" },
 		"fadeedges": { "type": "boolean" },

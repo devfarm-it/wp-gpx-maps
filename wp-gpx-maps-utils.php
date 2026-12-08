@@ -143,10 +143,10 @@ function wpgpxmaps_recursive_remove_directory( $directory, $empty = false ) {
 	return true;
 }
 
-function wpgpxmaps_getPoints( $gpxPath, $gpxOffset = 10, $donotreducegpx = false, $distancetype = 0) {
+function wpgpxmaps_getPoints( $gpxPath, $gpxOffset = 10, $donotreducegpx = false, $distancetype = 0, $maxPoints = 0 ) {
 
 	if ( is_string( $gpxPath ) && '' != $gpxPath && file_exists( $gpxPath ) ) {
-		$points = wpgpxmaps_parseXml( $gpxPath, $gpxOffset, $distancetype );
+		$points = wpgpxmaps_parseXml( $gpxPath, $gpxOffset, $distancetype, $maxPoints );
 	} else {
 		$points        = wpgpxmaps_emptyPoints();
 		$points->error = __( 'file not found.', 'wp-gpx-maps' );
@@ -245,7 +245,7 @@ function wpgpxmaps_loadXmlFile( $filePath ) {
  * Points of a track file (GPX, TCX, KML / KMZ or FIT). $points->error is set when the file can't be read
  * or has no track points.
  */
-function wpgpxmaps_parseXml( $filePath, $gpxOffset, $distancetype ) {
+function wpgpxmaps_parseXml( $filePath, $gpxOffset, $distancetype, $maxPoints = 0 ) {
 
 	$tracks = wpgpxmaps_readTracks( $filePath );
 
@@ -255,7 +255,7 @@ function wpgpxmaps_parseXml( $filePath, $gpxOffset, $distancetype ) {
 		return $points;
 	}
 
-	$points = wpgpxmaps_buildPoints( $tracks, $gpxOffset, $distancetype );
+	$points = wpgpxmaps_buildPoints( $tracks, $gpxOffset, $distancetype, $maxPoints );
 	if ( ! $points->lat ) {
 		$points->error = __( 'the file has no track points.', 'wp-gpx-maps' );
 	}
