@@ -4,7 +4,7 @@ Contributors: bastianonm, Stephan Klein, Michel Selerin, TosattoSimonePio, Knieb
 Donate link: https://ko-fi.com/devfarm
 Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.17.01
 License: GPLv2 or later
