@@ -6,7 +6,7 @@ Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.17.00
+Stable tag: 1.17.01
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,10 @@ Icons made by [Freepik](https://www.freepik.com/) from [www.flaticon.com](https:
 
 Yes. With Elementor active, search for **GPX Map** in the widgets panel and drag it into the page: choose an uploaded track file (or type its path or URL) and set the map, chart and summary in the panel. Options left on "Plugin setting" use the values of **Settings > WP GPX Maps**, like the block and the shortcode. With other page builders use the `[sgpx]` shortcode in a text or shortcode element.
 
+= Does it work with WP Event Manager? =
+
+Yes. Put the `[sgpx]` shortcode (or the GPX Map block) in the event description: the map, the chart and the summary appear in the event page. WP Event Manager filters the description for safety, so the plugin prints the map right after it and moves it into place.
+
 = Does it work with WP Travel Engine? =
 
 Yes. With WP Travel Engine active, the trip editor has a **GPX Map** box: choose the track file (GPX, FIT, TCX or KML from the Media Library), or one file per day separated by commas for a trip in stages. The trip page then shows the map and the elevation profile in the **Map** tab, instead of the map image or iframe of the trip or above it, and adds distance, total climbing and highest point to the trip facts. The Map tab must be enabled in the WP Travel Engine settings; map type, colors and chart come from **Settings > WP GPX Maps**.
@@ -140,7 +144,7 @@ The main ones (every attribute also has a default in the settings; `true` / `fal
 * **chartFrom1**, **chartTo1**, **chartFrom2**, **chartTo2**: range of the altitude and speed axes.
 * **summary** and **summarytotlen**, **summarymaxele**, **summaryminele**, **summaryeleup**, **summaryeledown**, **summaryavgspeed**, **summarymaxspeed**, **summarymaxgrade**, **summaryavgcad**, **summaryavghr**, **summaryavgtemp**, **summarytotaltime**, **summarymovingtime**.
 * **nggalleries**, **ngimages**, **attachments**, **dtoffset**: photos on the map.
-* **pointsoffset**, **donotreducegpx**, **skipcache**: processing of large files.
+* **pointsoffset**, **donotreducegpx**, **maxpoints**, **skipcache**: processing of large files (`maxpoints`: most points drawn per file, 10,000 by default).
 * **description**: text description of the track for screen readers, search engines and AI, `hidden` (default), `visible` or `false`; **structureddata**: `false` leaves out the schema.org data.
 
 The complete list with the current defaults is in **Settings > WP GPX Maps > Help**.
@@ -148,6 +152,8 @@ The complete list with the current defaults is in **Settings > WP GPX Maps > Hel
 = What happens with very large GPX files? =
 
 The plugin reads GPX files point by point, without loading the whole file in memory, and caches the result. On the map and the chart it keeps a point every 10 meters (`pointsoffset`), and at most 10,000 points: a trip of thousands of kilometres (a motorbike tour, a long bike-packing trip, a whole Camino) keeps a point every few hundred meters, so the page stays fast. Distance, climbing and the other statistics are computed on all the points read; a single track keeps at most 50,000 of them, thinned by distance.
+
+If a very long track looks too straight on the map, raise the limit for that map with `maxpoints`, for example `[sgpx gpx="..." maxpoints=50000]` (also in the block and the Elementor widget). Values above 50,000 don't add detail, and more points make the map slower, especially on phones.
 
 = How do I keep many GPX files organized? =
 
@@ -192,6 +198,10 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 7. The GPX Map block in the block editor: live preview and options in the sidebar.
 
 == Changelog ==
+
+= 1.17.01 =
+* Fix: maps in WP Event Manager events. The event description is filtered with wp_kses(), which removed the map code and showed it as text; the map is now printed after the description and moved into place. Filter wpgpxmaps_kses_content_filters for other plugins that do the same
+* New: maxpoints option (shortcode, block, Elementor widget) to draw more than 10,000 points of a very long track
 
 = 1.17.00 =
 * Fix: very long tracks (thousands of kilometres, hundreds of thousands of points) no longer run out of PHP memory: GPX files are read point by point, and a track keeps at most 50,000 points, thinned by distance
@@ -575,6 +585,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 * nextgen gallery display bug fixes
 
 == Upgrade Notice ==
+
+= 1.17.01 =
+Maps now work in WP Event Manager events; new maxpoints option for very long tracks.
 
 = 1.17.00 =
 Very long trips (thousands of kilometres) now work and load fast.

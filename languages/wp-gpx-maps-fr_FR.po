@@ -1885,3 +1885,15 @@ msgstr "Distance"
 #: wp-gpx-maps-travel-engine.php
 msgid "Highest point"
 msgstr "Point culminant"
+
+#: wp-gpx-maps-help.php
+msgid "Most points drawn per file"
+msgstr "Nombre maximal de points dessinés par fichier"
+
+#: wp-gpx-maps-help.php
+msgid ""
+"Most points drawn per file on the map and the chart. Raise it if a very long"
+" track looks too straight (up to 50000)"
+msgstr ""
+"Nombre maximal de points dessinés par fichier sur la carte et le graphique. "
+"Augmentez-le si une très longue trace paraît trop droite (jusqu'à 50000)"

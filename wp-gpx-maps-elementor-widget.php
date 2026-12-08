@@ -185,6 +185,7 @@ class WPGPXMaps_Elementor_Widget extends Widget_Base {
 		$this->toggle( 'waypoints', __( 'Show waypoints', 'wp-gpx-maps' ) );
 		$this->toggle( 'zoomonscrollwheel', __( 'Zoom with the mouse wheel', 'wp-gpx-maps' ) );
 		$this->toggle( 'download', __( 'GPX download link', 'wp-gpx-maps' ) );
+		$this->text( 'maxpoints', __( 'Most points drawn per file', 'wp-gpx-maps' ), '10000' );
 		$this->end_controls_section();
 
 		/* Chart */

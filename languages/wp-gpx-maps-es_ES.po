@@ -1876,3 +1876,15 @@ msgstr "Distancia"
 #: wp-gpx-maps-travel-engine.php
 msgid "Highest point"
 msgstr "Punto más alto"
+
+#: wp-gpx-maps-help.php
+msgid "Most points drawn per file"
+msgstr "Máximo de puntos dibujados por archivo"
+
+#: wp-gpx-maps-help.php
+msgid ""
+"Most points drawn per file on the map and the chart. Raise it if a very long"
+" track looks too straight (up to 50000)"
+msgstr ""
+"Máximo de puntos dibujados por archivo en el mapa y el gráfico. Auméntalo si"
+" una ruta muy larga se ve demasiado recta (hasta 50000)"

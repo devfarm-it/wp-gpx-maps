@@ -95,7 +95,8 @@ it changes only when a hook changes in a way that is not backward compatible.
 | `wpgpxmaps_structured_data` | `$data, $info, $attr` | schema.org `TouristTrip` JSON-LD of the map; return an empty value to remove it |
 | `wpgpxmaps_climb_threshold` | `$meters` | smallest elevation change counted in total climb and descent (GPS noise filter, default 5; 0 adds up every change) |
 | `wpgpxmaps_max_track_points` | `$max` | points read from one track (default 50,000); longer tracks are thinned by distance while reading, so very long trips fit in PHP memory |
-| `wpgpxmaps_max_map_points` | `$max` | points of a track on the map and the chart (default 10,000); longer tracks keep a point every length / max meters |
+| `wpgpxmaps_kses_content_filters` | `$filters` | content filters of other plugins whose output goes through `wp_kses()` after the shortcodes (default `wpem_the_content`, WP Event Manager): maps rendered there are printed outside the content and moved into place (`wp-gpx-maps-compat.php`) |
+| `wpgpxmaps_max_map_points` | `$max` | points of a track on the map and the chart (default 10,000); longer tracks keep a point every length / max meters. The `maxpoints` shortcode attribute wins over it for one map |
 | `wpgpxmaps_load_assets` | `$found` | Load the map style in the head of the page (default: only when a post has a map) |
 | `wpgpxmaps_lazy_load` | `$lazy, $attr` | Start the map only when it gets near the screen (default `true`) |
 | `wpgpxmaps_enqueue_scripts` | | Action: enqueue your scripts and styles where maps are shown |

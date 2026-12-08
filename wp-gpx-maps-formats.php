@@ -755,7 +755,7 @@ function wpgpxmaps_fitValue( $bytes, $type, $bigEndian ) {
  * Points for the map and the chart from the raw tracks: distance, speed, grade and statistics.
  * A point is kept every $gpxOffset meters; the speed of the skipped points is averaged.
  */
-function wpgpxmaps_buildPoints( $tracks, $gpxOffset, $distancetype ) {
+function wpgpxmaps_buildPoints( $tracks, $gpxOffset, $distancetype, $maxPoints = 0 ) {
 
 	$points = wpgpxmaps_emptyPoints();
 	$fields = array( 'dt', 'lat', 'lon', 'ele', 'dist', 'speed', 'hr', 'atemp', 'cad', 'grade' );
@@ -771,11 +771,12 @@ function wpgpxmaps_buildPoints( $tracks, $gpxOffset, $distancetype ) {
 	/**
 	 * Filters the maximum number of points of a track drawn on the map and the chart. A longer track keeps a point every
 	 * (length / maximum) meters instead of every $gpxOffset meters, so a trip of thousands of kilometres stays fast.
-	 * Distance, climbing and the other statistics are computed on all the points.
+	 * Distance, climbing and the other statistics are computed on all the points. The maxpoints shortcode attribute,
+	 * when set, wins over this filter for that map.
 	 *
 	 * @param int $max Points, 10,000 by default.
 	 */
-	$maxPoints = max( 100, (int) apply_filters( 'wpgpxmaps_max_map_points', 10000 ) );
+	$maxPoints = max( 100, (int) $maxPoints > 0 ? (int) $maxPoints : (int) apply_filters( 'wpgpxmaps_max_map_points', 10000 ) );
 	$length    = 0.0;
 	foreach ( $tracks as $track ) {
 		for ( $i = 1, $n = count( $track ); $i < $n; $i++ ) {

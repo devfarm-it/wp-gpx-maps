@@ -1123,6 +1123,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</td>
 				</tr>
 				<tr>
+					<td>maxpoints</td>
+					<td>
+						<?php esc_html_e( 'Most points drawn per file on the map and the chart. Raise it if a very long track looks too straight (up to 50000)', 'wp-gpx-maps' ); ?>
+					</td>
+					<td>
+						<?php
+						esc_html_e( 'Default is:', 'wp-gpx-maps' );
+						echo ' ';
+						?>
+						<strong>10000</strong>
+					</td>
+					<td>
+						<?php echo esc_html( (string) apply_filters( 'wpgpxmaps_max_map_points', 10000 ) ); ?>
+					</td>
+				</tr>
+				<tr>
 					<td>donotreducegpx</td>
 					<td>
 						<?php esc_html_e( 'Print all the GPX waypoints without reduce it', 'wp-gpx-maps' ); ?>
