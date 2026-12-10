@@ -263,33 +263,51 @@ function wpgpxmaps_parseXml( $filePath, $gpxOffset, $distancetype, $maxPoints = 
 }
 
 function wpgpxmaps_getWayPoints( $gpxPath ) {
-	$points = array();
-	if ( is_string( $gpxPath ) && '' != $gpxPath && file_exists( $gpxPath ) ) {
-		$gpx = wpgpxmaps_loadXmlFile( $gpxPath );
+	if ( ! is_string( $gpxPath ) || '' == $gpxPath || ! file_exists( $gpxPath ) ) {
+		return array();
+	}
 
-		/* Not GPX: KML placemarks are waypoints, the other formats have none (unreadable files are reported by the track) */
-		if ( false === $gpx || 'gpx' !== strtolower( $gpx->getName() ) ) {
-			return wpgpxmaps_readKmlWaypoints( $gpxPath );
+	/* Not GPX: KML placemarks are waypoints, the other formats have none (unreadable files are reported by the track) */
+	$uri = wpgpxmaps_xmlUri( $gpxPath );
+	if ( false === $uri || ! class_exists( 'XMLReader' ) || 'gpx' !== wpgpxmaps_xmlRootName( $uri ) ) {
+		return wpgpxmaps_readKmlWaypoints( $gpxPath );
+	}
+
+	/* Read wpt by wpt, so a GPX with a very long track doesn't have to fit in memory */
+	$reader = new XMLReader();
+	if ( ! @$reader->open( $uri, null, LIBXML_NONET ) ) {
+		return array();
+	}
+	$previous   = libxml_use_internal_errors( true );
+	$namespaces = array( '', 'http://www.topografix.com/GPX/1/0', 'http://www.topografix.com/GPX/1/1' );
+	$points     = array();
+	$ok         = $reader->read();
+	global $wpdb;
+
+	while ( $ok ) {
+		if ( XMLReader::ELEMENT === $reader->nodeType && in_array( $reader->localName, array( 'trk', 'rte' ), true ) ) {
+			/* Tracks and routes have no waypoints: skip their points */
+			$ok = $reader->next();
+			continue;
 		}
-
-			$gpx->registerXPathNamespace( 'a', 'http://www.topografix.com/GPX/1/0' );
-			$gpx->registerXPathNamespace( 'b', 'http://www.topografix.com/GPX/1/1' );
-			$nodes = $gpx->xpath( '//wpt | //a:wpt | //b:wpt' );
-			$nodes = is_array( $nodes ) ? $nodes : array();
-			global $wpdb;
-
-		if ( count( $nodes ) > 0 ) {
-			/* Normal case */
-			foreach ( $nodes as $wpt ) {
-				$lat  = $wpt['lat'];
-				$lon  = $wpt['lon'];
-				$ele  = (string) $wpt->ele;
-				$time = (string) $wpt->time;
-				$name = (string) $wpt->name;
-				$desc = (string) $wpt->desc;
-				$sym  = (string) $wpt->sym;
-				$type = (string) $wpt->type;
-				$img  = '';
+		if ( XMLReader::ELEMENT === $reader->nodeType && 'wpt' === $reader->localName && in_array( (string) $reader->namespaceURI, $namespaces, true ) ) {
+			$wpt = @$reader->expand();
+			if ( $wpt instanceof DOMElement ) {
+				/* Same values as SimpleXML gave before: first child with that name in the namespace of the wpt */
+				$v = array();
+				foreach ( $wpt->childNodes as $child ) {
+					if ( XML_ELEMENT_NODE === $child->nodeType && (string) $child->namespaceURI === (string) $wpt->namespaceURI && ! isset( $v[ $child->localName ] ) ) {
+						$text = '';
+						foreach ( $child->childNodes as $part ) {
+							if ( XML_TEXT_NODE === $part->nodeType || XML_CDATA_SECTION_NODE === $part->nodeType ) {
+								$text .= $part->nodeValue;
+							}
+						}
+						$v[ $child->localName ] = $text;
+					}
+				}
+				$sym = isset( $v['sym'] ) ? $v['sym'] : '';
+				$img = '';
 
 				if ( $sym ) {
 					$img_name = 'map-marker-' . $sym;
@@ -300,18 +318,33 @@ function wpgpxmaps_getWayPoints( $gpxPath ) {
 					}
 				}
 
-					array_push($points, array(
-						'lat'  => (float) $lat,
-						'lon'  => (float) $lon,
-						'ele'  => (float) $ele,
-						'time' => $time,
-						'name' => esc_html($name),
-						'desc' => esc_html($desc),
-						'sym'  => esc_html($sym),
-						'type' => esc_html($type),
-						'img'  => esc_url($img),
-					));
+				$points[] = array(
+					'lat'  => (float) $wpt->getAttribute( 'lat' ),
+					'lon'  => (float) $wpt->getAttribute( 'lon' ),
+					'ele'  => (float) ( isset( $v['ele'] ) ? $v['ele'] : '' ),
+					'time' => isset( $v['time'] ) ? $v['time'] : '',
+					'name' => esc_html( isset( $v['name'] ) ? $v['name'] : '' ),
+					'desc' => esc_html( isset( $v['desc'] ) ? $v['desc'] : '' ),
+					'sym'  => esc_html( $sym ),
+					'type' => esc_html( isset( $v['type'] ) ? $v['type'] : '' ),
+					'img'  => esc_url( $img ),
+				);
 			}
+			$ok = $reader->next();
+			continue;
+		}
+		$ok = $reader->read();
+	}
+
+	$errors = libxml_get_errors();
+	libxml_clear_errors();
+	libxml_use_internal_errors( $previous );
+	$reader->close();
+
+	/* Not valid XML: no waypoints, as before (the track reports the error) */
+	foreach ( $errors as $error ) {
+		if ( LIBXML_ERR_FATAL === $error->level ) {
+			return array();
 		}
 	}
 	return $points;

@@ -195,11 +195,18 @@ function wpgpxmaps_readTracks( $filePath ) {
 		return wpgpxmaps_readFit( $filePath );
 	}
 
+	/* GPX and KML files can be very large: read them point by point instead of loading the whole document */
+	$uri  = wpgpxmaps_xmlUri( $filePath );
+	$root = false !== $uri && class_exists( 'XMLReader' ) ? wpgpxmaps_xmlRootName( $uri ) : '';
+	if ( 'gpx' === $root ) {
+		return wpgpxmaps_readGpxFile( $uri );
+	}
+	if ( 'kml' === $root ) {
+		return wpgpxmaps_readKmlFile( $uri );
+	}
+
 	if ( "PK\x03\x04" === substr( $head, 0, 4 ) ) {
 		$xml = wpgpxmaps_loadKmz( $filePath );
-	} elseif ( class_exists( 'XMLReader' ) && 'gpx' === wpgpxmaps_xmlRootName( $filePath ) ) {
-		/* GPX files can be very large: read them point by point instead of loading the whole document */
-		return wpgpxmaps_readGpxFile( $filePath );
 	} else {
 		$xml = wpgpxmaps_loadXmlFile( $filePath );
 	}
@@ -224,6 +231,25 @@ function wpgpxmaps_readTracks( $filePath ) {
  * @return string|false The KML text.
  */
 function wpgpxmaps_kmzContent( $filePath ) {
+	$entry = wpgpxmaps_kmzEntry( $filePath );
+	if ( false === $entry ) {
+		return false;
+	}
+	$zip = new ZipArchive();
+	if ( true !== $zip->open( $filePath ) ) {
+		return false;
+	}
+	$kml = $zip->getFromName( $entry );
+	$zip->close();
+	return $kml;
+}
+
+/**
+ * Name of the KML file inside a KMZ: doc.kml, or the first .kml file.
+ *
+ * @return string|false
+ */
+function wpgpxmaps_kmzEntry( $filePath ) {
 	if ( ! class_exists( 'ZipArchive' ) ) {
 		return false;
 	}
@@ -231,14 +257,122 @@ function wpgpxmaps_kmzContent( $filePath ) {
 	if ( true !== $zip->open( $filePath ) ) {
 		return false;
 	}
-	$kml = $zip->getFromName( 'doc.kml' );
-	for ( $i = 0; false === $kml && $i < $zip->numFiles; $i++ ) {
-		if ( preg_match( '/\.kml$/i', (string) $zip->getNameIndex( $i ) ) ) {
-			$kml = $zip->getFromIndex( $i );
+	$entry = false !== $zip->locateName( 'doc.kml' ) ? 'doc.kml' : false;
+	for ( $i = 0; false === $entry && $i < $zip->numFiles; $i++ ) {
+		$name = (string) $zip->getNameIndex( $i );
+		if ( preg_match( '/\.kml$/i', $name ) ) {
+			$entry = $name;
 		}
 	}
 	$zip->close();
-	return $kml;
+	return $entry;
+}
+
+/**
+ * Address XMLReader opens to read a track file without loading it: the file itself, or for a KMZ its KML through
+ * the zip:// stream (the KML is unpacked while it is read).
+ *
+ * @return string|false False for a zip without KML, or when the zip extension is missing.
+ */
+function wpgpxmaps_xmlUri( $filePath ) {
+	$head = (string) @file_get_contents( $filePath, false, null, 0, 4 );
+	if ( "PK\x03\x04" !== $head ) {
+		return $filePath;
+	}
+	$entry = wpgpxmaps_kmzEntry( $filePath );
+	if ( false === $entry || false !== strpos( $filePath . $entry, '#' ) || ! in_array( 'zip', stream_get_wrappers(), true ) ) {
+		return false;
+	}
+	return 'zip://' . $filePath . '#' . $entry;
+}
+
+/**
+ * Options of XMLReader for KML: a long route is often a single <coordinates> element of tens of megabytes, more
+ * than the 10 MB libxml accepts for one text by default. Network access stays off.
+ */
+function wpgpxmaps_kmlReaderOptions() {
+	return LIBXML_NONET | ( defined( 'LIBXML_PARSEHUGE' ) ? LIBXML_PARSEHUGE : 0 );
+}
+
+/**
+ * Adds the points of a KML <coordinates> text ("lon,lat[,alt]" separated by spaces) to a track, without splitting
+ * the whole text into an array first.
+ */
+function wpgpxmaps_kmlCoordinates( $text, $track ) {
+	$space = " \t\n\r\x0B\x0C";
+	for ( $tuple = strtok( $text, $space ); false !== $tuple; $tuple = strtok( $space ) ) {
+		$c = explode( ',', $tuple );
+		if ( count( $c ) >= 2 && is_numeric( $c[0] ) && is_numeric( $c[1] ) ) {
+			$track[] = wpgpxmaps_rawPoint( $c[1], $c[0], isset( $c[2] ) && is_numeric( $c[2] ) ? $c[2] : 0 );
+		}
+	}
+}
+
+/**
+ * KML read with XMLReader: same result as wpgpxmaps_readKml() without the whole document in memory.
+ * Every LineString and every gx:Track (with times) is a track, in the order of the file.
+ *
+ * @param string $uri File path, or zip:// address of the KML inside a KMZ.
+ * @return array|false Array of tracks, false when the file is not valid XML.
+ */
+function wpgpxmaps_readKmlFile( $uri ) {
+
+	$reader = new XMLReader();
+	if ( ! @$reader->open( $uri, null, wpgpxmaps_kmlReaderOptions() ) ) {
+		return false;
+	}
+
+	$previous = libxml_use_internal_errors( true );
+	$tracks   = array();
+	$track    = null;    /* collector of the LineString or gx:Track being read */
+	$kind     = '';      /* LineString or Track */
+	$times    = array(); /* gx:Track: the n-th <when> is the time of the n-th <gx:coord> */
+	$coord    = 0;
+	$ok       = $reader->read();
+
+	while ( $ok ) {
+		$type = $reader->nodeType;
+		$name = $reader->localName;
+		if ( XMLReader::ELEMENT === $type ) {
+			if ( 'LineString' === $name || 'Track' === $name ) {
+				$track = $reader->isEmptyElement ? null : wpgpxmaps_trackCollector();
+				$kind  = $name;
+				$times = array();
+				$coord = 0;
+			} elseif ( null !== $track && 'LineString' === $kind && 'coordinates' === $name ) {
+				wpgpxmaps_kmlCoordinates( $reader->readString(), $track );
+				$ok = $reader->next();
+				continue;
+			} elseif ( null !== $track && 'Track' === $kind && 'when' === $name ) {
+				$times[] = wpgpxmaps_parseTime( $reader->readString() );
+			} elseif ( null !== $track && 'Track' === $kind && 'coord' === $name ) {
+				$c = preg_split( '/\s+/', trim( $reader->readString() ) );
+				if ( count( $c ) >= 2 && is_numeric( $c[0] ) && is_numeric( $c[1] ) ) {
+					$track[] = wpgpxmaps_rawPoint( $c[1], $c[0], isset( $c[2] ) && is_numeric( $c[2] ) ? $c[2] : 0, isset( $times[ $coord ] ) ? $times[ $coord ] : null );
+				}
+				$coord++;
+			}
+		} elseif ( XMLReader::END_ELEMENT === $type && null !== $track && $kind === $name ) {
+			if ( count( $track ) ) {
+				$tracks[] = $track->points();
+			}
+			$track = null;
+			$times = array();
+		}
+		$ok = $reader->read();
+	}
+
+	$errors = libxml_get_errors();
+	libxml_clear_errors();
+	libxml_use_internal_errors( $previous );
+	$reader->close();
+
+	foreach ( $errors as $error ) {
+		if ( LIBXML_ERR_FATAL === $error->level ) {
+			return false;
+		}
+	}
+	return $tracks;
 }
 
 function wpgpxmaps_loadKmz( $filePath ) {
@@ -551,38 +685,94 @@ function wpgpxmaps_readKml( $xml ) {
  */
 function wpgpxmaps_readKmlWaypoints( $filePath ) {
 
-	$head = (string) @file_get_contents( $filePath, false, null, 0, 4 );
-	$xml  = "PK\x03\x04" === $head ? wpgpxmaps_loadKmz( $filePath ) : wpgpxmaps_loadXmlFile( $filePath );
-
-	if ( false === $xml || 'kml' !== strtolower( $xml->getName() ) ) {
+	$uri = wpgpxmaps_xmlUri( $filePath );
+	if ( false === $uri || ! class_exists( 'XMLReader' ) || 'kml' !== wpgpxmaps_xmlRootName( $uri ) ) {
+		return array();
+	}
+	$reader = new XMLReader();
+	if ( ! @$reader->open( $uri, null, wpgpxmaps_kmlReaderOptions() ) ) {
 		return array();
 	}
 
-	$points = array();
-	foreach ( dom_import_simplexml( $xml )->ownerDocument->getElementsByTagNameNS( '*', 'Placemark' ) as $placemark ) {
-		$point = $placemark->getElementsByTagNameNS( '*', 'Point' )->item( 0 );
-		if ( ! $point ) {
-			continue;
+	/*
+	 * Read placemark by placemark: only <name>, <description> and the first <Point> are expanded, the lines (often
+	 * huge) are skipped. Name and description: the first element with that name and no child elements, as before.
+	 */
+	$previous  = libxml_use_internal_errors( true );
+	$points    = array();
+	$placemark = null;
+	$ok        = $reader->read();
+
+	while ( $ok ) {
+		$type = $reader->nodeType;
+		$name = $reader->localName;
+		if ( XMLReader::ELEMENT === $type && 'Placemark' === $name ) {
+			$placemark = $reader->isEmptyElement ? null : array( 'point' => null );
+		} elseif ( XMLReader::ELEMENT === $type && null !== $placemark ) {
+			if ( 'Point' === $name ) {
+				$node = @$reader->expand();
+				if ( null === $placemark['point'] && $node instanceof DOMElement ) {
+					$coordinates        = $node->getElementsByTagNameNS( '*', 'coordinates' )->item( 0 );
+					$placemark['point'] = $coordinates ? $coordinates->textContent : '';
+				}
+				$ok = $reader->next();
+				continue;
+			}
+			if ( 'LineString' === $name || 'Track' === $name || 'MultiTrack' === $name ) {
+				$ok = $reader->next();
+				continue;
+			}
+			if ( ( 'name' === $name || 'description' === $name ) && ! isset( $placemark[ $name ] ) ) {
+				$node = @$reader->expand();
+				if ( $node instanceof DOMElement && ! wpgpxmaps_hasChildElements( $node ) ) {
+					$placemark[ $name ] = trim( $node->textContent );
+					$ok                 = $reader->next();
+					continue;
+				}
+			}
+		} elseif ( XMLReader::END_ELEMENT === $type && 'Placemark' === $name && null !== $placemark ) {
+			$c = null !== $placemark['point'] ? explode( ',', trim( $placemark['point'] ) ) : array();
+			if ( count( $c ) >= 2 && is_numeric( $c[0] ) && is_numeric( $c[1] ) ) {
+				$points[] = array(
+					'lat'  => (float) $c[1],
+					'lon'  => (float) $c[0],
+					'ele'  => isset( $c[2] ) ? (float) $c[2] : 0,
+					'time' => '',
+					'name' => esc_html( isset( $placemark['name'] ) ? $placemark['name'] : '' ),
+					'desc' => esc_html( isset( $placemark['description'] ) ? wp_strip_all_tags( $placemark['description'] ) : '' ),
+					'sym'  => '',
+					'type' => '',
+					'img'  => '',
+				);
+			}
+			$placemark = null;
 		}
-		$coordinates = $point->getElementsByTagNameNS( '*', 'coordinates' )->item( 0 );
-		$c           = $coordinates ? explode( ',', trim( $coordinates->textContent ) ) : array();
-		if ( count( $c ) < 2 || ! is_numeric( $c[0] ) || ! is_numeric( $c[1] ) ) {
-			continue;
+		$ok = $reader->read();
+	}
+
+	$errors = libxml_get_errors();
+	libxml_clear_errors();
+	libxml_use_internal_errors( $previous );
+	$reader->close();
+
+	foreach ( $errors as $error ) {
+		if ( LIBXML_ERR_FATAL === $error->level ) {
+			return array();
 		}
-		$v        = wpgpxmaps_domValues( $placemark );
-		$points[] = array(
-			'lat'  => (float) $c[1],
-			'lon'  => (float) $c[0],
-			'ele'  => isset( $c[2] ) ? (float) $c[2] : 0,
-			'time' => '',
-			'name' => esc_html( isset( $v['name'] ) ? $v['name'] : '' ),
-			'desc' => esc_html( isset( $v['description'] ) ? wp_strip_all_tags( $v['description'] ) : '' ),
-			'sym'  => '',
-			'type' => '',
-			'img'  => '',
-		);
 	}
 	return $points;
+}
+
+/**
+ * True when a DOM element has child elements (DOMElement::$firstElementChild needs PHP 8).
+ */
+function wpgpxmaps_hasChildElements( $node ) {
+	foreach ( $node->childNodes as $child ) {
+		if ( XML_ELEMENT_NODE === $child->nodeType ) {
+			return true;
+		}
+	}
+	return false;
 }
 
 /**

@@ -6,7 +6,7 @@ Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17.01
+Stable tag: 1.17.02
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,7 +151,7 @@ The complete list with the current defaults is in **Settings > WP GPX Maps > Hel
 
 = What happens with very large GPX files? =
 
-The plugin reads GPX files point by point, without loading the whole file in memory, and caches the result. On the map and the chart it keeps a point every 10 meters (`pointsoffset`), and at most 10,000 points: a trip of thousands of kilometres (a motorbike tour, a long bike-packing trip, a whole Camino) keeps a point every few hundred meters, so the page stays fast. Distance, climbing and the other statistics are computed on all the points read; a single track keeps at most 50,000 of them, thinned by distance.
+The plugin reads GPX, KML and KMZ files point by point, without loading the whole file in memory, and caches the result. On the map and the chart it keeps a point every 10 meters (`pointsoffset`), and at most 10,000 points: a trip of thousands of kilometres (a motorbike tour, a long bike-packing trip, a whole Camino) keeps a point every few hundred meters, so the page stays fast. Distance, climbing and the other statistics are computed on all the points read; a single track keeps at most 50,000 of them, thinned by distance.
 
 If a very long track looks too straight on the map, raise the limit for that map with `maxpoints`, for example `[sgpx gpx="..." maxpoints=50000]` (also in the block and the Elementor widget). Values above 50,000 don't add detail, and more points make the map slower, especially on phones.
 
@@ -198,6 +198,13 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 7. The GPX Map block in the block editor: live preview and options in the sidebar.
 
 == Changelog ==
+
+= 1.17.02 =
+* Fix: large KML and KMZ files (long trips exported from Google Earth, Calimoto and similar apps) ran out of PHP memory on upload and on the map: they are now read point by point, like GPX files, and a single line of coordinates can be longer than 10 MB
+* Fix: waypoints of large GPX, KML and KMZ files are read without loading the whole file
+* Fix: the upload check reads the file in blocks instead of loading it whole
+* Fix: MapBox styles made in Mapbox Studio that already have a terrain source ("mapbox-dem") stopped the plugin's 3D terrain and shaded relief with an error
+* Change: MapBox GL JS 3.37 (was 3.9), for the latest features of the Standard styles
 
 = 1.17.01 =
 * Fix: maps in WP Event Manager events. The event description is filtered with wp_kses(), which removed the map code and showed it as text; the map is now printed after the description and moved into place. Filter wpgpxmaps_kses_content_filters for other plugins that do the same
@@ -585,6 +592,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 * nextgen gallery display bug fixes
 
 == Upgrade Notice ==
+
+= 1.17.02 =
+Large KML and KMZ files no longer run out of memory; MapBox Studio styles with their own terrain work.
 
 = 1.17.01 =
 Maps now work in WP Event Manager events; new maxpoints option for very long tracks.
