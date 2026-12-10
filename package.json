@@ -16,7 +16,7 @@
     "leaflet": "^1.9.4",
     "leaflet.fullscreen": "^3.0.2",
     "leaflet.markercluster": "^1.5.3",
-    "mapbox-gl": "^3.9.4",
+    "mapbox-gl": "^3.37.0",
     "maplibre-gl": "^6.16.0"
   },
   "devDependencies": {

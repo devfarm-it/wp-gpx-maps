@@ -224,22 +224,25 @@ export class MapBoxMapEngine implements MapEngine<Map> {
 
             if (otherParams.MapBox3dTerrain) {
 
-                // 3d terrain
-                this.map.addSource('mapbox-dem', {
-                    'type': 'raster-dem',
-                    'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
-                    'tileSize': 512,
-                    'maxzoom': 14
-                });
+                // 3d terrain. Own source id: styles made in Mapbox Studio often have their own 'mapbox-dem' source, and
+                // adding a second one with the same id threw an error that stopped the terrain and the shaded relief
+                if (!this.map.getSource('wpgpxmaps-dem')) {
+                    this.map.addSource('wpgpxmaps-dem', {
+                        'type': 'raster-dem',
+                        'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
+                        'tileSize': 512,
+                        'maxzoom': 14
+                    });
+                }
 
                 // add the DEM source as a terrain layer with exaggerated height (1 is real, default 1.5)
                 const exaggeration = Number(otherParams?.MapTerrainExaggeration);
-                this.map.setTerrain({ 'source': 'mapbox-dem', 'exaggeration': exaggeration > 0 ? Math.min(3, exaggeration) : 1.5 });
+                this.map.setTerrain({ 'source': 'wpgpxmaps-dem', 'exaggeration': exaggeration > 0 ? Math.min(3, exaggeration) : 1.5 });
 
             }
 
             /* Shaded relief, also without 3D terrain, under the labels */
-            if (otherParams.MapHillshade) {
+            if (otherParams.MapHillshade && !this.map.getSource('wpgpxmaps-hillshade')) {
                 this.map.addSource('wpgpxmaps-hillshade', {
                     'type': 'raster-dem',
                     'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
