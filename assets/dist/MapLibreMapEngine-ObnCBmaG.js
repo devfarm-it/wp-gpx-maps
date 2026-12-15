@@ -36528,7 +36528,7 @@ var mI = class {
 					"line-width": 3
 				}
 			}), !this.markersAdded && e.some((e) => e != null) && (this.markersAdded = !0, this.map.on("mousemove", "route", (e) => {
-				this.map.getCanvas().style.cursor = "pointer", this.MoveMarkerToPosition([e.lngLat.lat, e.lngLat.lng], !0);
+				this.map.getCanvas().style.cursor = "pointer", e.originalEvent && e.originalEvent.buttons || this.MoveMarkerToPosition([e.lngLat.lat, e.lngLat.lng], !0);
 			}), this.map.on("mouseleave", "route", () => {
 				this.map.getCanvas().style.cursor = "";
 			}), (i == "" || i == null) && (i = n), this.CurrentLocationMarker = this._addMarker(this.Bounds[0], i, null), a && this._addMarker(this.Bounds[0], a, null), o && this._addMarker(this.Bounds[this.Bounds.length - 1], o, null), this.CenterMap(), this.otherParams.MapBoxAnimateOnLoading == "1" && (this.animateLineOptions.StartTime = performance.now(), this.animateLine()));

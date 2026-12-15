@@ -13485,7 +13485,7 @@ var Il = class {
 						this.Polylines.push(t);
 						let r = this;
 						this.Polylines[e].on("mousemove", function(e) {
-							r.MoveMarkerToPosition([e.latlng.lat, e.latlng.lng], !0);
+							e.originalEvent && e.originalEvent.buttons || r.MoveMarkerToPosition([e.latlng.lat, e.latlng.lng], !0);
 						});
 					} catch {}
 				}
@@ -13594,7 +13594,7 @@ var Il = class {
 	}
 }, Ll = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAApCAYAAADAk4LOAAAFgUlEQVR4Aa1XA5BjWRTN2oW17d3YaZtr2962HUzbDNpjszW24mRt28p47v7zq/bXZtrp/lWnXr337j3nPCe85NcypgSFdugCpW5YoDAMRaIMqRi6aKq5E3YqDQO3qAwjVWrD8Ncq/RBpykd8oZUb/kaJutow8r1aP9II0WmLKLIsJyv1w/kqw9Ch2MYdB++12Onxee/QMwvf4/Dk/Lfp/i4nxTXtOoQ4pW5Aj7wpici1A9erdAN2OH64x8OSP9j3Ft3b7aWkTg/Fm91siTra0f9on5sQr9INejH6CUUUpavjFNq1B+Oadhxmnfa8RfEmN8VNAsQhPqF55xHkMzz3jSmChWU6f7/XZKNH+9+hBLOHYozuKQPxyMPUKkrX/K0uWnfFaJGS1QPRtZsOPtr3NsW0uyh6NNCOkU3Yz+bXbT3I8G3xE5EXLXtCXbbqwCO9zPQYPRTZ5vIDXD7U+w7rFDEoUUf7ibHIR4y6bLVPXrz8JVZEql13trxwue/uDivd3fkWRbS6/IA2bID4uk0UpF1N8qLlbBlXs4Ee7HLTfV1j54APvODnSfOWBqtKVvjgLKzF5YdEk5ewRkGlK0i33Eofffc7HT56jD7/6U+qH3Cx7SBLNntH5YIPvODnyfIXZYRVDPqgHtLs5ABHD3YzLuespb7t79FY34DjMwrVrcTuwlT55YMPvOBnRrJ4VXTdNnYug5ucHLBjEpt30701A3Ts+HEa73u6dT3FNWwflY86eMHPk+Yu+i6pzUpRrW7SNDg5JHR4KapmM5Wv2E8Tfcb1HoqqHMHU+uWDD7zg54mz5/2BSnizi9T1Dg4QQXLToGNCkb6tb1NU+QAlGr1++eADrzhn/u8Q2YZhQVlZ5+CAOtqfbhmaUCS1ezNFVm2imDbPmPng5wmz+gwh+oHDce0eUtQ6OGDIyR0uUhUsoO3vfDmmgOezH0mZN59x7MBi++WDL1g/eEiU3avlidO671bkLfwbw5XV2P8Pzo0ydy4t2/0eu33xYSOMOD8hTf4CrBtGMSoXfPLchX+J0ruSePw3LZeK0juPJbYzrhkH0io7B3k164hiGvawhOKMLkrQLyVpZg8rHFW7E2uHOL888IBPlNZ1FPzstSJM694fWr6RwpvcJK60+0HCILTBzZLFNdtAzJaohze60T8qBzyh5ZuOg5e7uwQppofEmf2++DYvmySqGBuKaicF1blQjhuHdvCIMvp8whTTfZzI7RldpwtSzL+F1+wkdZ2TBOW2gIF88PBTzD/gpeREAMEbxnJcaJHNHrpzji0gQCS6hdkEeYt9DF/2qPcEC8RM28Hwmr3sdNyht00byAut2k3gufWNtgtOEOFGUwcXWNDbdNbpgBGxEvKkOQsxivJx33iow0Vw5S6SVTrpVq11ysA2Rp7gTfPfktc6zhtXBBC+adRLshf6sG2RfHPZ5EAc4sVZ83yCN00Fk/4kggu40ZTvIEm5g24qtU4KjBrx/BTTH8ifVASAG7gKrnWxJDcU7x8X6Ecczhm3o6YicvsLXWfh3Ch1W0k8x0nXF+0fFxgt4phz8QvypiwCCFKMqXCnqXExjq10beH+UUA7+nG6mdG/Pu0f3LgFcGrl2s0kNNjpmoJ9o4B29CMO8dMT4Q5ox8uitF6fqsrJOr8qnwNbRzv6hSnG5wP+64C7h9lp30hKNtKdWjtdkbuPA19nJ7Tz3zR/ibgARbhb4AlhavcBebmTHcFl2fvYEnW0ox9xMxKBS8btJ+KiEbq9zA4RthQXDhPa0T9TEe69gWupwc6uBUphquXgf+/FrIjweHQS4/pduMe5ERUMHUd9xv8ZR98CxkS4F2n3EUrUZ10EYNw7BWm9x1GiPssi3GgiGRDKWRYZfXlON+dfNbM+GgIwYdwAAAAASUVORK5CYII=", Rl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAABSCAMAAAAhFXfZAAAC91BMVEVMaXEzeak2f7I4g7g3g7cua5gzeKg8hJo3grY4g7c3grU0gLI2frE0daAubJc2gbQwd6QzeKk2gLMtd5sxdKIua5g1frA2f7IydaM0e6w2fq41fK01eqo3grgubJgta5cxdKI1f7AydaQydaMxc6EubJgvbJkwcZ4ubZkwcJwubZgubJcydqUydKIxapgubJctbJcubZcubJcvbJYubJcvbZkubJctbJctbZcubJg2f7AubJcrbZcubJcubJcua5g3grY0fq8ubJcubJdEkdEwhsw6i88vhswuhcsuhMtBjMgthMsrg8srgss6is8qgcs8i9A9iMYtg8spgcoogMo7hcMngMonf8olfso4gr8kfck5iM8jfMk4iM8he8k1fro7itAgesk2hs8eecgzfLcofssdeMg0hc4cd8g2hcsxeLQbdsgZdcgxeLImfcszhM0vda4xgckzhM4xg84wf8Yxgs4udKsvfcQucqhUndROmdM1fK0wcZ8vb5w0eqpQm9MzeKhXoNVcpdYydKNWn9VZotVKltJFjsIwcJ1Rms9OlslLmtH///8+kc9epdYzd6dbo9VHkMM2f7FHmNBClM8ydqVcpNY9hro3gLM9hLczealQmcw3fa46f7A8gLMxc6I3eagyc6FIldJMl9JSnNRSntNNl9JPnNJFi75UnM9ZodVKksg8kM45jc09e6ZHltFBk883gbRBh7pDk9EwcaBzn784g7dKkcY2i81Om9M7j85Llc81is09g7Q4grY/j9A0eqxKmdFFltBEjcXf6fFImdBCiLxJl9FGlNFBi78yiMxVndEvbpo6js74+vx+psPP3+o/ks5HkcpGmNCjwdZCkNDM3ehYoNJEls+lxNkxh8xHks0+jdC1zd5Lg6r+/v/H2ufz9/o3jM3t8/edvdM/k89Th61OiLBSjbZklbaTt9BfptdjmL1AicBHj8hGk9FAgK1dkLNTjLRekrdClc/k7fM0icy0y9tgp9c4jc2NtM9Dlc8zicxeXZn3AAAAQ3RSTlMAHDdTb4yPA+LtnEQmC4L2EmHqB7XA0d0sr478x4/Yd5i1zOfyPkf1sLVq4Nh3FvjxopQ2/STNuFzUwFIwxKaejILpIBEV9wAABhVJREFUeF6s1NdyFEcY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", zl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAApCAQAAAACach9AAACMUlEQVR4Ae3ShY7jQBAE0Aoz/f9/HTMzhg1zrdKUrJbdx+Kd2nD8VNudfsL/Th///dyQN2TH6f3y/BGpC379rV+S+qqetBOxImNQXL8JCAr2V4iMQXHGNJxeCfZXhSRBcQMfvkOWUdtfzlLgAENmZDcmo2TVmt8OSM2eXxBp3DjHSMFutqS7SbmemzBiR+xpKCNUIRkdkkYxhAkyGoBvyQFEJEefwSmmvBfJuJ6aKqKWnAkvGZOaZXTUgFqYULWNSHUckZuR1HIIimUExutRxwzOLROIG4vKmCKQt364mIlhSyzAf1m9lHZHJZrlAOMMztRRiKimp/rpdJDc9Awry5xTZCte7FHtuS8wJgeYGrex28xNTd086Dik7vUMscQOa8y4DoGtCCSkAKlNwpgNtphjrC6MIHUkR6YWxxs6Sc5xqn222mmCRFzIt8lEdKx+ikCtg91qS2WpwVfBelJCiQJwvzixfI9cxZQWgiSJelKnwBElKYtDOb2MFbhmUigbReQBV0Cg4+qMXSxXSyGUn4UbF8l+7qdSGnTC0XLCmahIgUHLhLOhpVCtw4CzYXvLQWQbJNmxoCsOKAxSgBJno75avolkRw8iIAFcsdc02e9iyCd8tHwmeSSoKTowIgvscSGZUOA7PuCN5b2BX9mQM7S0wYhMNU74zgsPBj3HU7wguAfnxxjFQGBE6pwN+GjME9zHY7zGp8wVxMShYX9NXvEWD3HbwJf4giO4CFIQxXScH1/TM+04kkBiAAAAAElFTkSuQmCC", Bl = {};
 async function Vl(e) {
-	e == "mapbox" && !Bl.mapbox ? Bl.mapbox = (await import("./MapBoxMapEngine-CE0AWNP5.js")).MapBoxMapEngine : e == "maplibre" && !Bl.maplibre && (Bl.maplibre = (await import("./MapLibreMapEngine-DaIQt6gi.js")).MapLibreMapEngine);
+	e == "mapbox" && !Bl.mapbox ? Bl.mapbox = (await import("./MapBoxMapEngine-B-jwdyMh.js")).MapBoxMapEngine : e == "maplibre" && !Bl.maplibre && (Bl.maplibre = (await import("./MapLibreMapEngine-ObnCBmaG.js")).MapLibreMapEngine);
 }
 delete $.default.Icon.Default.prototype._getIconUrl, $.default.Icon.Default.mergeOptions({
 	iconUrl: Ll,
@@ -13628,10 +13628,21 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 		}, se = document.getElementById("wpgpxmaps_" + e), ce = document.getElementById("map_" + e), le = document.getElementById("myChart_" + e);
 		if (document.getElementById("report_" + e), document.getElementById("wpgpxmaps_" + e + "_osm_footer"), ce == null) return;
 		let ue = this, de = Bl[this.params.MapEngine] ? this.params.MapEngine : "leaflet";
-		this.map = de == "leaflet" ? new Il() : new Bl[de](), this.map.init(ce, t, ne == "true", k, this.params), this.map.EventSelectChart = function(e) {
+		this.map = de == "leaflet" ? new Il() : new Bl[de](), this.map.init(ce, t, ne == "true", k, this.params);
+		let fe = null, pe = -1;
+		this.map.EventSelectChart = function(e) {
+			fe === null && requestAnimationFrame(() => {
+				let e = fe;
+				fe = null, e && me(e);
+			}), fe = e;
+		};
+		let me = function(e) {
 			let t = ue.myChart;
 			if (t) {
-				let r = ue.getClosestIndex(n, e[0], e[1]), i = t.data.datasets.map((e, t) => ({
+				let r = ue.getClosestIndex(n, e[0], e[1]);
+				if (r === pe) return;
+				pe = r;
+				let i = t.data.datasets.map((e, t) => ({
 					datasetIndex: t,
 					index: r
 				})).filter((e) => {
@@ -13646,7 +13657,8 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 					}), t.update("none");
 				}
 			}
-		}, O == "true" && navigator.geolocation && navigator.geolocation.watchPosition(function(e) {
+		};
+		O == "true" && navigator.geolocation && navigator.geolocation.watchPosition(function(e) {
 			e.coords.accuracy / 2;
 			var t = [e.coords.latitude, e.coords.longitude];
 			this.map.SetCurrentGPSPosition([t[0], t[1]], ie, D);
@@ -13655,26 +13667,26 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 			timeout: 5e3,
 			maximumAge: 0
 		}), d != null && d.length > 0 && this.map.AddWaypoints(d, E);
-		let fe = document.getElementById("ngimages_" + e);
-		fe?.setAttribute("style", "display:block;position:absolute;left:-50000px");
-		var pe = fe?.querySelectorAll("span");
-		if (pe && pe.length > 0) {
-			for (var me = [], he = 0; he < pe.length; he++) {
-				var ge = pe[he], F = ge.children[0], I = [Number(ge.getAttribute("lat")), Number(ge.getAttribute("lon"))];
-				this.map.Bounds.push(I), me.push({
-					lat: I[0],
-					lng: I[1],
-					name: F.children[0].getAttribute("alt"),
-					image_id: F.getAttribute("data-image-id"),
-					url: F.getAttribute("href"),
-					thumbnail: F.children[0].getAttribute("src")
+		let he = document.getElementById("ngimages_" + e);
+		he?.setAttribute("style", "display:block;position:absolute;left:-50000px");
+		var ge = he?.querySelectorAll("span");
+		if (ge && ge.length > 0) {
+			for (var F = [], I = 0; I < ge.length; I++) {
+				var R = ge[I], z = R.children[0], _e = [Number(R.getAttribute("lat")), Number(R.getAttribute("lon"))];
+				this.map.Bounds.push(_e), F.push({
+					lat: _e[0],
+					lng: _e[1],
+					name: z.children[0].getAttribute("alt"),
+					image_id: z.getAttribute("data-image-id"),
+					url: z.getAttribute("href"),
+					thumbnail: z.children[0].getAttribute("src")
 				});
 			}
-			me.length > 0 && this.map.AddPhotos(me);
+			F.length > 0 && this.map.AddPhotos(F);
 		}
-		let { colorBy: R, colorData: z } = this.params;
-		if (n && R && z && z.length === n.length) {
-			let t = r.Utils.TrackColorScale(R, z), i = r.Utils.SplitTrackByColor(n, z, t.colorOf);
+		let { colorBy: B, colorData: ve } = this.params;
+		if (n && B && ve && ve.length === n.length) {
+			let t = r.Utils.TrackColorScale(B, ve), i = r.Utils.SplitTrackByColor(n, ve, t.colorOf);
 			this.map.AppPolylines(i.mapData, i.colors, te, T, ee);
 			let [a, o] = {
 				grade: [D.grade, "%"],
@@ -13689,42 +13701,42 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 				}[p] ?? "m/s")],
 				hr: [D.heartRate, " bpm"],
 				elevation: [D.altitude, f === Hl || f === Kl ? " ft" : " m"]
-			}[R] ?? [R, ""], s = +(R === "speed"), c = document.getElementById("map_" + e + "_cont");
-			c && r.Utils.AddTrackLegend(c, a, t.stops, (R === "grade" ? "≤" : "") + t.min.toFixed(s) + o, (R === "grade" ? "≥" : "") + t.max.toFixed(s) + o);
+			}[B] ?? [B, ""], s = +(B === "speed"), c = document.getElementById("map_" + e + "_cont");
+			c && r.Utils.AddTrackLegend(c, a, t.stops, (B === "grade" ? "≤" : "") + t.min.toFixed(s) + o, (B === "grade" ? "≥" : "") + t.max.toFixed(s) + o);
 		} else if (n) {
 			this.map.AppPolylines(n, m, te, T, ee);
 			let { trackNames: t, trackColors: i } = this.params, a = document.getElementById("map_" + e + "_cont");
 			a && t && t.length > 1 && i && i.length && r.Utils.AddTracksLegend(a, t, i);
 		}
-		let _e = (n || []).filter((e) => e !== null);
-		if (_e.length > 1) {
-			this.params.startEnd !== !1 && !T && this.map.AddHtmlMarker(_e[0], r.Utils.MarkerElement("", "#16a34a", 16), D.start ?? "Start"), this.params.startEnd !== !1 && !ee && this.map.AddHtmlMarker(_e[_e.length - 1], r.Utils.MarkerElement("", "#dc2626", 16), D.finish ?? "Finish");
+		let ye = (n || []).filter((e) => e !== null);
+		if (ye.length > 1) {
+			this.params.startEnd !== !1 && !T && this.map.AddHtmlMarker(ye[0], r.Utils.MarkerElement("", "#16a34a", 16), D.start ?? "Start"), this.params.startEnd !== !1 && !ee && this.map.AddHtmlMarker(ye[ye.length - 1], r.Utils.MarkerElement("", "#dc2626", 16), D.finish ?? "Finish");
 			let e = Number(this.params.kmMarkers) || 0;
 			if (e > 0) {
 				let t = f === Hl || f === Gl, i = f === Wl || f === Kl, a = t ? 1609.344 : i ? 1852 : 1e3, o = t ? " mi" : i ? " NM" : " km";
 				for (let t of r.Utils.DistanceMarkers(n, e, a)) this.map.AddHtmlMarker(t.point, r.Utils.MarkerElement(String(t.value), "#1f2937", 22), t.value + o);
 			}
 		}
-		var B = this.map;
-		let ve = null, ye = se?.parentElement;
-		for (; ye != null;) {
-			if (ye.classList.contains("wordpress-post-tabs") && ye.classList.contains("tab-pane")) {
-				ve = ye;
+		var V = this.map;
+		let H = null, be = se?.parentElement;
+		for (; be != null;) {
+			if (be.classList.contains("wordpress-post-tabs") && be.classList.contains("tab-pane")) {
+				H = be;
 				break;
 			}
-			ye = ye.parentElement;
+			be = be.parentElement;
 		}
-		if (ve) {
-			var V = function(e) {
+		if (H) {
+			var xe = function(e) {
 				setTimeout(function(e) {
-					B.map?.invalidateSize(), B.CenterMap();
+					V.map?.invalidateSize(), V.CenterMap();
 				}, 300);
 			};
-			document.querySelector(".wpsm_nav-tabs a")?.addEventListener("click", V, !1), ve.querySelector("div > ul > li > a")?.addEventListener("click", V, !1);
+			document.querySelector(".wpsm_nav-tabs a")?.addEventListener("click", xe, !1), H.querySelector("div > ul > li > a")?.addEventListener("click", xe, !1);
 		}
-		var H = le?.style.height;
-		let be = (e) => Array.isArray(e) && e.length > 0;
-		if (be(i) && (be(a) || be(o) || be(s) || be(c) || be(l) || be(u)) && H != "0px" && H != "0") {
+		var Se = le?.style.height;
+		let Ce = (e) => Array.isArray(e) && e.length > 0;
+		if (Ce(i) && (Ce(a) || Ce(o) || Ce(s) || Ce(c) || Ce(l) || Ce(u)) && Se != "0px" && Se != "0") {
 			i.length, Hl == f ? (j = {
 				suf: "mi",
 				dec: 1
@@ -13762,9 +13774,9 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 				suf: "m",
 				dec: 0
 			});
-			var xe = 1111.1.toLocaleString(), Se = xe.length, Ce = xe.substring(Se - 2, Se - 1), we = xe.substring(1, 2);
-			Ce == "1" && (Ce = "."), we == "1" && (we = ""), ko.register(...Al);
-			var Te = {
+			var we = 1111.1.toLocaleString(), Te = we.length, Ee = we.substring(Te - 2, Te - 1), De = we.substring(1, 2);
+			Ee == "1" && (Ee = "."), De == "1" && (De = ""), ko.register(...Al);
+			var Oe = {
 				type: "line",
 				data: { datasets: [] },
 				options: {
@@ -13796,7 +13808,7 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 							},
 							footer: function(e) {
 								var t = e[0].dataIndex, i = r.Utils.GetItemFromArray(n, t);
-								i && B.MoveMarkerToPosition(i, !1);
+								i && V.MoveMarkerToPosition(i, !1);
 							}
 						}
 					} }
@@ -13804,10 +13816,10 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 			};
 			let t = 1;
 			if (a && a.length > 0) {
-				var Ee = this.mergeArrayForChart(i, a);
+				var ke = this.mergeArrayForChart(i, a);
 				let e, n;
-				e = x == "" ? Ee.Min : parseFloat(x), n = S == "" ? Ee.Max : parseFloat(S);
-				var De = "yaxis" + t++, Oe = {
+				e = x == "" ? ke.Min : parseFloat(x), n = S == "" ? ke.Max : parseFloat(S);
+				var Ae = "yaxis" + t++, je = {
 					type: "linear",
 					max: n,
 					min: e,
@@ -13815,11 +13827,11 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 						return parseFloat(e + "").toFixed(M.dec) + M.suf;
 					} }
 				};
-				(Te.options?.scales)[De] = Oe, A.push({
+				(Oe.options?.scales)[Ae] = je, A.push({
 					label_x: j,
 					label_y: M
-				}), Te.data.datasets.push({
-					...this.wpgpxmapsGetDataset(D.altitude, Ee.Items, h, De),
+				}), Oe.data.datasets.push({
+					...this.wpgpxmapsGetDataset(D.altitude, ke.Items, h, Ae),
 					fill: "start"
 				});
 			}
@@ -13846,7 +13858,7 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 					suf: "m/s",
 					dec: 0
 				};
-				var Ee = this.mergeArrayForChart(i, o);
+				var ke = this.mergeArrayForChart(i, o);
 				let e = {
 					type: "linear",
 					ticks: { callback(e, t, n) {
@@ -13854,35 +13866,35 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 					} },
 					position: "right"
 				};
-				e.min = C == "" ? Ee.Min : parseFloat(C), e.max = w == "" ? Ee.Max : parseFloat(w), A.push({
+				e.min = C == "" ? ke.Min : parseFloat(C), e.max = w == "" ? ke.Max : parseFloat(w), A.push({
 					label_x: j,
 					label_y: ae
 				});
-				var De = "yaxis" + t++;
-				(Te.options?.scales)[De] = e, Te.data.datasets.push(this.wpgpxmapsGetDataset(D.speed, Ee.Items, g, De));
+				var Ae = "yaxis" + t++;
+				(Oe.options?.scales)[Ae] = e, Oe.data.datasets.push(this.wpgpxmapsGetDataset(D.speed, ke.Items, g, Ae));
 			}
 			if (s && s.length > 0) {
-				var Ee = this.mergeArrayForChart(i, s), Oe = {
+				var ke = this.mergeArrayForChart(i, s), je = {
 					type: "linear",
 					ticks: { callback(e, t, n) {
 						return parseFloat(e + "").toFixed(P.dec) + P.suf;
 					} },
 					position: "right"
-				}, De = "yaxis" + t++;
-				(Te.options?.scales)[De] = Oe, Te.data.datasets.push(this.wpgpxmapsGetDataset(D.heartRate, Ee.Items, _, De)), A.push({
+				}, Ae = "yaxis" + t++;
+				(Oe.options?.scales)[Ae] = je, Oe.data.datasets.push(this.wpgpxmapsGetDataset(D.heartRate, ke.Items, _, Ae)), A.push({
 					label_x: j,
 					label_y: P
 				});
 			}
 			if (c && c.length > 0) {
-				var Ee = this.mergeArrayForChart(i, c), Oe = {
+				var ke = this.mergeArrayForChart(i, c), je = {
 					type: "linear",
 					ticks: { callback(e, t, n) {
 						return parseFloat(e + "").toFixed(1) + "°C";
 					} },
 					position: "right"
-				}, De = "yaxis" + t++;
-				(Te.options?.scales)[De] = Oe, Te.data.datasets.push(this.wpgpxmapsGetDataset(D.atemp, Ee.Items, b, De)), A.push({
+				}, Ae = "yaxis" + t++;
+				(Oe.options?.scales)[Ae] = je, Oe.data.datasets.push(this.wpgpxmapsGetDataset(D.atemp, ke.Items, b, Ae)), A.push({
 					label_x: j,
 					label_y: {
 						suf: "°C",
@@ -13891,20 +13903,20 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 				});
 			}
 			if (l && l.length > 0) {
-				var Ee = this.mergeArrayForChart(i, l, !0), Oe = {
+				var ke = this.mergeArrayForChart(i, l, !0), je = {
 					type: "linear",
 					ticks: { callback(e, t, n) {
 						return parseFloat(e + "").toFixed(oe.dec) + oe.suf;
 					} },
 					position: "right"
-				}, De = "yaxis" + t++;
-				(Te.options?.scales)[De] = Oe, Te.data.datasets.push(this.wpgpxmapsGetDataset(D.cadence, Ee.Items, v, De)), A.push({
+				}, Ae = "yaxis" + t++;
+				(Oe.options?.scales)[Ae] = je, Oe.data.datasets.push(this.wpgpxmapsGetDataset(D.cadence, ke.Items, v, Ae)), A.push({
 					label_x: j,
 					label_y: oe
 				});
 			}
 			if (u && u.length > 0 && r.Utils.calculateGrade(a, i.slice(1)), u && u.length > 0) {
-				var Ee = this.mergeArrayForChart(i, u), Oe = {
+				var ke = this.mergeArrayForChart(i, u), je = {
 					type: "linear",
 					ticks: { callback: function(e, t, n) {
 						return parseFloat(e + "").toFixed(N.dec) + N.suf;
@@ -13915,10 +13927,10 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 					label_x: j,
 					label_y: N
 				});
-				var De = "yaxis" + t++;
-				(Te.options?.scales)[De] = Oe, Te.data.datasets.push(this.wpgpxmapsGetDataset(D.grade, Ee.Items, y, De));
+				var Ae = "yaxis" + t++;
+				(Oe.options?.scales)[Ae] = je, Oe.data.datasets.push(this.wpgpxmapsGetDataset(D.grade, ke.Items, y, Ae));
 			}
-			Te.plugins = [{
+			Oe.plugins = [{
 				id: "wpgpxmapsCrosshair",
 				afterDatasetsDraw(e) {
 					let t = e.tooltip?.getActiveElements();
@@ -13927,8 +13939,10 @@ var Hl = "1", Ul = "2", Wl = "3", Gl = "4", Kl = "5", ql = "6", Jl = "5", Yl = "
 					a.save(), a.strokeStyle = "rgba(0, 0, 0, 0.35)", a.lineWidth = 1, a.beginPath(), a.moveTo(n, r), a.lineTo(n, i), a.stroke(), a.restore();
 				}
 			}];
-			var ke = document.getElementById("myChart_" + e)?.getContext("2d");
-			ke && (this.myChart = new ko(ke, Te));
+			var Me = document.getElementById("myChart_" + e)?.getContext("2d");
+			Me && (this.myChart = new ko(Me, Oe), Me.canvas.addEventListener("mousemove", () => {
+				pe = -1;
+			}));
 		} else le?.style.setProperty("display", "none");
 		return ce.ownerDocument.dispatchEvent(new CustomEvent("wpgpxmaps:ready", { detail: {
 			apiVersion: 1,

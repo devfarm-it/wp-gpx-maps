@@ -312,7 +312,7 @@ function render_select($name, $label, $options, $selected) {
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Altitude:', 'wp-gpx-maps' ); ?></th>
 				<td>
-					<input type="checkbox" <?php if ( true == $showEle ) { echo( 'checked' ); } ?> onchange="wpgpxmaps_show_elevation.value = this.checked" onload="wpgpxmaps_show_elevation.value = this.checked" />
+					<input type="checkbox" <?php if ( ! in_array( strtolower( (string) $showEle ), array( 'false', '0', 'no', 'off' ), true ) ) { echo( 'checked' ); } ?> onchange="wpgpxmaps_show_elevation.value = this.checked" onload="wpgpxmaps_show_elevation.value = this.checked" />
 					<i><?php esc_html_e( 'Show altitude', 'wp-gpx-maps' ); ?></i>
 					<input name="wpgpxmaps_show_elevation" type="hidden" value="<?php echo(esc_attr($showEle)) ?>">
 				</td>

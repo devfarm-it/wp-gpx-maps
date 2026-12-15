@@ -313,6 +313,10 @@ export class MapLibreMapEngine implements MapEngine<Map> {
             /* Hover on the track: move the marker and show the point in the chart (handlers stay when the style changes) */
             this.map.on('mousemove', 'route', (e) => {
                 this.map.getCanvas().style.cursor = 'pointer';
+                // Not while the map is dragged: with many tracks the mouse is over one almost everywhere
+                if (e.originalEvent && e.originalEvent.buttons) {
+                    return;
+                }
                 this.MoveMarkerToPosition([e.lngLat.lat, e.lngLat.lng], true);
             });
             this.map.on('mouseleave', 'route', () => {

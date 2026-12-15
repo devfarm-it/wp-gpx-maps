@@ -53429,7 +53429,7 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				}
 			}), !this.markersAdded && e.some((e) => e != null)) {
 				if (this.markersAdded = !0, this.map.on("mousemove", "route", (e) => {
-					this.map.getCanvas().style.cursor = "pointer", this.MoveMarkerToPosition([e.lngLat.lat, e.lngLat.lng], !0);
+					this.map.getCanvas().style.cursor = "pointer", e.originalEvent && e.originalEvent.buttons || this.MoveMarkerToPosition([e.lngLat.lat, e.lngLat.lng], !0);
 				}), this.map.on("mouseleave", "route", () => {
 					this.map.getCanvas().style.cursor = "";
 				}), (n == "" || n == null) && (n = i), this.CurrentLocationMarker = this._addMarker(e[0], n, (e) => {}), a != "") {

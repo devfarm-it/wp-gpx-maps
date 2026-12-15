@@ -6,7 +6,7 @@ Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17.02
+Stable tag: 1.17.03
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,10 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 7. The GPX Map block in the block editor: live preview and options in the sidebar.
 
 == Changelog ==
+
+= 1.17.03 =
+* Fix: maps with many tracks and a long altitude chart became slow when the mouse moved over a track: the chart followed every single mouse movement, also while the map was dragged. It now follows the mouse at most once per frame and not while dragging
+* Fix: the "Altitude" option in Settings > WP GPX Maps > Diagram could not be turned off: once unchecked it showed checked again and the chart stayed on
 
 = 1.17.02 =
 * Fix: large KML and KMZ files (long trips exported from Google Earth, Calimoto and similar apps) ran out of PHP memory on upload and on the map: they are now read point by point, like GPX files, and a single line of coordinates can be longer than 10 MB
@@ -592,6 +596,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 * nextgen gallery display bug fixes
 
 == Upgrade Notice ==
+
+= 1.17.03 =
+Smoother maps with many tracks when the mouse moves over them; the Altitude chart option can be turned off again.
 
 = 1.17.02 =
 Large KML and KMZ files no longer run out of memory; MapBox Studio styles with their own terrain work.

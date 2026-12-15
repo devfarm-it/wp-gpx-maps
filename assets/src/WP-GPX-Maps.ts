@@ -141,11 +141,34 @@ export class WPGPXMaps {
 			this.params
 		);
 
+		/*
+		 * The chart follows the point under the mouse at most once per frame: with tens of thousands of points
+		 * each chart update takes tens of milliseconds, and the map sends many mouse moves per frame
+		 */
+		let pendingLatLon: LatLng | null = null;
+		let lastIndex = -1;
 		this.map.EventSelectChart = function (LatLon: LatLng) {
+			if (pendingLatLon === null) {
+				requestAnimationFrame(() => {
+					const ll = pendingLatLon;
+					pendingLatLon = null;
+					if (ll) {
+						selectChartPoint(ll);
+					}
+				});
+			}
+			pendingLatLon = LatLon;
+		};
+		const selectChartPoint = function (LatLon: LatLng) {
 
 			const chart = _this.myChart;
 			if (chart) {
 				const ci = _this.getClosestIndex(mapData, LatLon[0], LatLon[1]);
+				/* Same point as before: nothing to redraw */
+				if (ci === lastIndex) {
+					return;
+				}
+				lastIndex = ci;
 				/* Chart.js 4 wants { datasetIndex, index } references, only for points that exist */
 				const active = chart.data.datasets
 					.map((_ds: any, datasetIndex: number) => ({ datasetIndex, index: ci }))
@@ -834,8 +857,11 @@ export class WPGPXMaps {
 			}];
 
 			var ctx = (document.getElementById('myChart_' + targetId) as HTMLCanvasElement)?.getContext('2d');
-			if (ctx)
+			if (ctx) {
 				this.myChart = new Chart(ctx, hoptions);
+				/* Hovering the chart moves its tooltip: the next point from the map must be shown again */
+				ctx.canvas.addEventListener('mousemove', () => { lastIndex = -1; });
+			}
 
 		} else {
 			el_chart?.style.setProperty("display", "none");

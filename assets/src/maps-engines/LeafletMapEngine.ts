@@ -279,6 +279,10 @@ export class LeafletMapEngine implements MapEngine<Map> {
                 let context = this;
 
                 this.Polylines[i].on('mousemove', function (e: any) {
+                    // Not while the map is dragged
+                    if (e.originalEvent && e.originalEvent.buttons) {
+                        return;
+                    }
                     context.MoveMarkerToPosition([e.latlng.lat, e.latlng.lng], true);
                 });
             } catch (err) {
