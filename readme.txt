@@ -6,7 +6,7 @@ Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17.03
+Stable tag: 1.17.04
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 7. The GPX Map block in the block editor: live preview and options in the sidebar.
 
 == Changelog ==
+
+= 1.17.04 =
+* Fix: the map no longer covers a sticky header or menu of the theme when the page scrolls (reported on the support forum). Full screen still covers the whole page, also on iPhone
 
 = 1.17.03 =
 * Fix: maps with many tracks and a long altitude chart became slow when the mouse moved over a track: the chart followed every single mouse movement, also while the map was dragged. It now follows the mouse at most once per frame and not while dragging

@@ -15,6 +15,14 @@
 
 .wpgpxmaps {
 	clear: both;
+	/* The map panes (Leaflet uses z-index up to 1000) stay inside the map: a sticky header or menu of the theme with a
+	   lower z-index is no longer covered by the map when the page scrolls. */
+	isolation: isolate;
+}
+
+/* Full screen without the browser API (iPhone): the map is position:fixed and must be above the whole page again */
+.wpgpxmaps:has(.leaflet-pseudo-fullscreen, .maplibregl-pseudo-fullscreen, .mapboxgl-pseudo-fullscreen) {
+	isolation: auto;
 }
 
 .wpgpxmaps .ngimages {
