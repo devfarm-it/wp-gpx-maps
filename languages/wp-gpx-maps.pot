@@ -954,3 +954,12 @@ msgstr ""
 #: ../wp-gpx-maps_utils.php:539
 msgid "WP GPX Maps Error: Can&#8217;t parse xml file!"
 msgstr ""
+
+msgid "Direction arrows along the track"
+msgstr ""
+
+msgid "Direction arrows along the track:"
+msgstr ""
+
+msgid "Direction arrows along the track: true or false"
+msgstr ""

@@ -68,6 +68,8 @@ interface Params {
     startEnd?: boolean;
     /* Distance marker every N km (or mi / NM, as the unit of measure); 0 = none */
     kmMarkers?: number;
+    /* Direction arrows along the track */
+    arrows?: boolean;
     /* Data added by add-ons with the PHP filter wpgpxmaps_map_extra */
     extra?: { [key: string]: any };
 }

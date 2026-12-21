@@ -1888,3 +1888,12 @@ msgid ""
 msgstr ""
 "Máximo de puntos dibujados por archivo en el mapa y el gráfico. Auméntalo si"
 " una ruta muy larga se ve demasiado recta (hasta 50000)"
+
+msgid "Direction arrows along the track"
+msgstr "Flechas de dirección a lo largo del track"
+
+msgid "Direction arrows along the track:"
+msgstr "Flechas de dirección a lo largo del track:"
+
+msgid "Direction arrows along the track: true or false"
+msgstr "Flechas de dirección a lo largo del track: true o false"

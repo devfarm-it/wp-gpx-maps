@@ -202,6 +202,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</td>
 				</tr>
 				<tr>
+					<td>arrows</td>
+					<td>
+						<?php esc_html_e( 'Direction arrows along the track: true or false', 'wp-gpx-maps' ); ?>
+					</td>
+					<td>
+						<?php
+						esc_html_e( 'Default is:', 'wp-gpx-maps' );
+						echo ' ';
+						?>
+						<strong>false</strong>
+					</td>
+					<td>
+						<?php echo esc_html( get_option( 'wpgpxmaps_map_arrows' ) ); ?>
+					</td>
+				</tr>
+				<tr>
 					<td>fadeedges</td>
 					<td>
 						<?php esc_html_e( 'Soft edges: the map fades into the page. true, or the color of the page behind the map (e.g. #f4f1ea)', 'wp-gpx-maps' ); ?>

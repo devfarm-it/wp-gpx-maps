@@ -26,6 +26,7 @@
 		"bearing": { "type": "string" },
 		"maxpoints": { "type": "string" },
 		"kmmarkers": { "type": "string" },
+		"arrows": { "type": "boolean" },
 		"startend": { "type": "boolean" },
 		"fadeedges": { "type": "boolean" },
 		"glinecolor": { "type": "string" },

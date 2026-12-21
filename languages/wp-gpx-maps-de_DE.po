@@ -1894,3 +1894,12 @@ msgid ""
 msgstr ""
 "Höchstzahl gezeichneter Punkte pro Datei auf Karte und Diagramm. Erhöhen, "
 "wenn ein sehr langer Track zu gerade wirkt (bis 50000)"
+
+msgid "Direction arrows along the track"
+msgstr "Richtungspfeile entlang des Tracks"
+
+msgid "Direction arrows along the track:"
+msgstr "Richtungspfeile entlang des Tracks:"
+
+msgid "Direction arrows along the track: true or false"
+msgstr "Richtungspfeile entlang des Tracks: true oder false"

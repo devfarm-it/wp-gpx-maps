@@ -1,8 +1,8 @@
 import { n as e, t } from "./rolldown-runtime-CYdcPHCu.js";
-import { n, r, t as i } from "./Icons-B9o8nLm0.js";
-import { a, i as o, n as s, o as c, r as l, t as u } from "./MapControls-BPqv_-gw.js";
+import { a as n, n as r, r as i, t as a } from "./Icons-DqQZ40zq.js";
+import { a as o, i as s, n as c, o as l, r as u, t as d } from "./MapControls-BPqv_-gw.js";
 // node_modules/mapbox-gl/dist/mapbox-gl.css
-var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
+var f = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	(function(n, r) {
 		typeof e == "object" && t !== void 0 ? t.exports = r() : typeof define == "function" && define.amd ? define(r) : (n = typeof globalThis < "u" ? globalThis : n || self, n.mapboxgl = r());
 	})(n, (function() {
@@ -53246,7 +53246,7 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			};
 		}), i;
 	}));
-})))(), 1), f = class {
+})))(), 1), p = class {
 	constructor(e) {
 		this.start = 0, this.animationDuration = 8e4, this.cameraAltitude = 1e3, this.targetRoute = [], this.cameraRoute = [], this.routeDistance = 0, this.cameraRouteDistance = 0, this.isPlaying = !1, this.iconDefault = e + "/wp-gpx-maps/img/map-play-svgrepo-com.svg", this.iconStop = e + "/wp-gpx-maps/img/stop-svgrepo-com.svg";
 	}
@@ -53265,8 +53265,8 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 		t > 1 && setTimeout(() => {
 			this.start = 0;
 		}, 1500);
-		let n = a(c(this.targetRoute), this.routeDistance * t).geometry.coordinates, r = a(c(this.cameraRoute), this.cameraRouteDistance * t).geometry.coordinates, i = this.map.getFreeCameraOptions();
-		i.position = d.default.MercatorCoordinate.fromLngLat({
+		let n = o(l(this.targetRoute), this.routeDistance * t).geometry.coordinates, r = o(l(this.cameraRoute), this.cameraRouteDistance * t).geometry.coordinates, i = this.map.getFreeCameraOptions();
+		i.position = f.default.MercatorCoordinate.fromLngLat({
 			lng: r[0],
 			lat: r[1]
 		}, this.cameraAltitude), i.lookAtPoint({
@@ -53276,12 +53276,12 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	}
 	_stopAnimation() {}
 	_playAnimation() {
-		this.cameraRouteDistance = o(c(this.cameraRoute)), this.routeDistance = o(c(this.targetRoute)), window.requestAnimationFrame((e) => this._animationFrame(e));
+		this.cameraRouteDistance = s(l(this.cameraRoute)), this.routeDistance = s(l(this.targetRoute)), window.requestAnimationFrame((e) => this._animationFrame(e));
 	}
 	onRemove(e) {
 		this.container.remove();
 	}
-}, p = class {
+}, m = class {
 	constructor() {
 		this.Bounds = [], this.EventSelectChart = null, this.CurrentLocationMarker = null, this.animationControl = null, this.markersAdded = !1, this.animateLineOptions = {
 			SpeedFactor: 30,
@@ -53294,14 +53294,14 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	init(e, t, n, r, i) {
 		this.otherParams = i;
 		let a = "mapbox://styles/mapbox/streets-v11";
-		i?.MapBoxMapCustomType ? a = i.MapBoxMapCustomType : i?.MapBoxMapType && (a = "mapbox://styles/mapbox/" + i.MapBoxMapType), this.map = new d.default.Map({
+		i?.MapBoxMapCustomType ? a = i.MapBoxMapCustomType : i?.MapBoxMapType && (a = "mapbox://styles/mapbox/" + i.MapBoxMapType), this.map = new f.default.Map({
 			container: e,
 			style: a,
 			accessToken: i?.MapBoxApiKey ?? "",
 			center: [0, 0],
 			zoom: 1,
 			scrollZoom: n
-		}), u(this.map), this.animationControl = new f(i?.pluginUrl ?? "/wp-content/plugins"), this.map.addControl(new d.default.NavigationControl(), "top-right"), this.map.addControl(new d.default.FullscreenControl(), "top-right");
+		}), d(this.map), this.animationControl = new p(i?.pluginUrl ?? "/wp-content/plugins"), this.map.addControl(new f.default.NavigationControl(), "top-right"), this.map.addControl(new f.default.FullscreenControl(), "top-right");
 		let o = [
 			{
 				key: "mapbox://styles/mapbox/standard",
@@ -53348,11 +53348,11 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			key: a,
 			title: "Custom"
 		});
-		let c = s("mapboxgl", o, a, (e) => this.map.setStyle(e));
+		let s = c("mapboxgl", o, a, (e) => this.map.setStyle(e));
 		this.map.addControl({
-			onAdd: () => c,
-			onRemove: () => c.remove()
-		}, "top-right"), this.map.addControl(this.animationControl, "top-right"), l(e, (e) => e ? this.map.scrollZoom.enable() : this.map.scrollZoom.disable(), n), this.map.on("style.load", async () => {
+			onAdd: () => s,
+			onRemove: () => s.remove()
+		}, "top-right"), this.map.addControl(this.animationControl, "top-right"), u(e, (e) => e ? this.map.scrollZoom.enable() : this.map.scrollZoom.disable(), n), this.map.on("style.load", async () => {
 			if (i.MapBoxFog && this.map.setFog({
 				range: [-1, 2],
 				"horizon-blend": .3,
@@ -53397,16 +53397,16 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 		let r = document.createElement("div");
 		return r.className = "marker", r.style.backgroundImage = `url(${t})`, r.style.width = "32px", r.style.height = "32px", r.style.backgroundSize = "100%", r.addEventListener("click", (e) => {
 			n?.call(this, e);
-		}), new d.default.Marker(r).setLngLat([e[1], e[0]]).addTo(this.map);
+		}), new f.default.Marker(r).setLngLat([e[1], e[0]]).addTo(this.map);
 	}
-	AppPolylines(e, t, n, a, o) {
+	AppPolylines(e, t, r, o, s) {
 		this.Bounds = e.filter((e) => e != null), this.map.on("style.load", async () => {
-			let s = r.Utils.DividePolylinesPoints(e), c = this.Bounds.map((e) => [e[1], e[0]]);
-			if (this.animationControl.cameraRoute = c, this.animationControl.targetRoute = c, this.map.addSource("route", {
+			let c = n.Utils.DividePolylinesPoints(e), l = this.Bounds.map((e) => [e[1], e[0]]);
+			if (this.animationControl.cameraRoute = l, this.animationControl.targetRoute = l, this.map.addSource("route", {
 				type: "geojson",
 				data: {
 					type: "FeatureCollection",
-					features: s.map((e, n) => ({
+					features: c.map((e, n) => ({
 						type: "Feature",
 						properties: { color: n < t.length ? t[n] : t[t.length - 1] },
 						geometry: {
@@ -53427,29 +53427,29 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 					"line-color": ["get", "color"],
 					"line-width": 3
 				}
-			}), !this.markersAdded && e.some((e) => e != null)) {
+			}), this.otherParams?.arrows && i(this.map), !this.markersAdded && e.some((e) => e != null)) {
 				if (this.markersAdded = !0, this.map.on("mousemove", "route", (e) => {
 					this.map.getCanvas().style.cursor = "pointer", e.originalEvent && e.originalEvent.buttons || this.MoveMarkerToPosition([e.lngLat.lat, e.lngLat.lng], !0);
 				}), this.map.on("mouseleave", "route", () => {
 					this.map.getCanvas().style.cursor = "";
-				}), (n == "" || n == null) && (n = i), this.CurrentLocationMarker = this._addMarker(e[0], n, (e) => {}), a != "") {
+				}), (r == "" || r == null) && (r = a), this.CurrentLocationMarker = this._addMarker(e[0], r, (e) => {}), o != "") {
 					let t = e[0];
-					t != null && this._addMarker(t, a, null);
-				}
-				if (o != "" && e[e.length - 1] != null) {
-					let t = e[e.length - 1];
 					t != null && this._addMarker(t, o, null);
+				}
+				if (s != "" && e[e.length - 1] != null) {
+					let t = e[e.length - 1];
+					t != null && this._addMarker(t, s, null);
 				}
 				this.CenterMap(), this.otherParams.MapBoxAnimateOnLoading == "1" && (this.animateLineOptions.StartTime = performance.now(), this.animateLine());
 			}
 		});
 	}
 	AddWaypoints(e, t) {
-		let r = t || n;
+		let n = t || r;
 		for (let t of e) {
 			this.Bounds.push([t.lat, t.lon]);
 			let e = t.name == "" ? `<div>${t.desc}</div>` : `<div><b>${t.name}</b><br />${t.desc}</div>`;
-			e += `<p><a href='https://maps.google.com?daddr=${t.lat},${t.lon}' target='_blank' rel='noopener noreferrer'>Itin&eacute;raire</a></p>`, this._addMarker([t.lat, t.lon], t.img ? t.img : r, null).setPopup(new d.default.Popup({ offset: 16 }).setHTML(e));
+			e += `<p><a href='https://maps.google.com?daddr=${t.lat},${t.lon}' target='_blank' rel='noopener noreferrer'>Itin&eacute;raire</a></p>`, this._addMarker([t.lat, t.lon], t.img ? t.img : n, null).setPopup(new f.default.Popup({ offset: 16 }).setHTML(e));
 		}
 		this.CenterMap();
 	}
@@ -53458,7 +53458,7 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	}
 	SetCurrentGPSPosition(e, t, n) {}
 	AddHtmlMarker(e, t, n) {
-		n && (t.title = n), new d.default.Marker({ element: t }).setLngLat([e[1], e[0]]).addTo(this.map);
+		n && (t.title = n), new f.default.Marker({ element: t }).setLngLat([e[1], e[0]]).addTo(this.map);
 	}
 	CenterMap() {
 		try {
@@ -53474,8 +53474,8 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 					let [n, r] = t;
 					e.minLat = Math.min(e.minLat, n), e.maxLat = Math.max(e.maxLat, n), e.minLng = Math.min(e.minLng, r), e.maxLng = Math.max(e.maxLng, r);
 				});
-				let t = new d.default.LngLat(e.minLng, e.minLat), n = new d.default.LngLat(e.maxLng, e.maxLat), r = Number(this.otherParams?.MapBoxPitch) || 0, i = Number(this.otherParams?.MapBoxBearing) || 0;
-				this.map?.fitBounds(new d.default.LngLatBounds(t, n), {
+				let t = new f.default.LngLat(e.minLng, e.minLat), n = new f.default.LngLat(e.maxLng, e.maxLat), r = Number(this.otherParams?.MapBoxPitch) || 0, i = Number(this.otherParams?.MapBoxBearing) || 0;
+				this.map?.fitBounds(new f.default.LngLatBounds(t, n), {
 					padding: r > 0 ? 60 : 30,
 					animate: !1,
 					pitch: r,
@@ -53510,4 +53510,4 @@ var d = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 		}
 	}
 };
-export { p as MapBoxMapEngine };
+export { m as MapBoxMapEngine };

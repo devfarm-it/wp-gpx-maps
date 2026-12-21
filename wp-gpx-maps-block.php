@@ -37,6 +37,7 @@ function wpgpxmaps_block_options() {
 		'bearing'          => '',
 		'maxpoints'        => '',
 		'kmmarkers'        => 'wpgpxmaps_map_km_markers',
+		'arrows'           => 'wpgpxmaps_map_arrows',
 		'startend'         => 'wpgpxmaps_map_hide_start_end',
 		'fadeedges'        => 'wpgpxmaps_fade_edges',
 		'glinecolor'       => 'wpgpxmaps_graph_line_color',
