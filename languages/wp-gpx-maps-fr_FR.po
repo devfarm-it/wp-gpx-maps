@@ -1897,3 +1897,12 @@ msgid ""
 msgstr ""
 "Nombre maximal de points dessinés par fichier sur la carte et le graphique. "
 "Augmentez-le si une très longue trace paraît trop droite (jusqu'à 50000)"
+
+msgid "Direction arrows along the track"
+msgstr "Flèches de direction le long de la trace"
+
+msgid "Direction arrows along the track:"
+msgstr "Flèches de direction le long de la trace :"
+
+msgid "Direction arrows along the track: true or false"
+msgstr "Flèches de direction le long de la trace : true ou false"

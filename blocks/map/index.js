@@ -244,6 +244,7 @@
 				effective( attributes, 'colorby' ) === 'none' ? color( 'mlinecolor', __( 'Track color' ) ) : null,
 				toggle( 'startend', __( 'Start / finish markers' ) ),
 				toggle( 'fadeedges', __( 'Soft edges (the map fades into the page)' ) ),
+				toggle( 'arrows', __( 'Direction arrows along the track' ) ),
 				select( 'kmmarkers', __( 'Distance markers' ), [
 					{ value: '0', label: __( 'None' ) },
 					{ value: '1', label: '1 km / mi' },

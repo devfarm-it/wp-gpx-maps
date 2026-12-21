@@ -3,6 +3,7 @@ import 'leaflet.fullscreen/Control.FullScreen.js';
 import 'leaflet.fullscreen';
 import 'leaflet.markercluster';
 import { WPGPXMAPS } from '../Utils/Utils';
+import { addLeafletArrows } from '../Utils/Arrows';
 import { CURRENT_POSITION_ICON, WAYPOINT_ICON } from '../Utils/Icons';
 
 import 'leaflet.markercluster/dist/MarkerCluster.css';
@@ -160,11 +161,14 @@ export class LeafletMapEngine implements MapEngine<Map> {
     Polylines: Array<Polyline> = [];
     CurrentPositionMarker: Marker | null = null;
     CurrentGPSPositionMarker: Marker | null = null;
+    otherParams: any = null;
 
     constructor() {
     }
 
     init(targetElement: HTMLElement, mapType: string, scrollWheelZoom: boolean, ThunderforestApiKey: string | null | undefined, otherParams: any): void {
+
+        this.otherParams = otherParams;
 
         this.map = L.map(targetElement,
             {
@@ -287,6 +291,10 @@ export class LeafletMapEngine implements MapEngine<Map> {
                 });
             } catch (err) {
             }
+        }
+
+        if (this.otherParams?.arrows) {
+            addLeafletArrows(L, this.map, pointsArray);
         }
 
         if (startIcon != '') {

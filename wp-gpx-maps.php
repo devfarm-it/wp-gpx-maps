@@ -3,7 +3,7 @@
  * Plugin Name: WP GPX Maps – GPX, FIT & KML maps with elevation profile
  * Plugin URI: https://devfarm.it/
  * Description: Show your hikes, rides and runs from GPX, FIT, TCX or KML files on an interactive map with elevation profile, charts and route summary.
- * Version: 1.17.04
+ * Version: 1.18.00
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Bastianon Massimo
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Version of the plugin
  */
-define( 'WPGPXMAPS_CURRENT_VERSION', '1.17.04' );
+define( 'WPGPXMAPS_CURRENT_VERSION', '1.18.00' );
 
 /**
  * Version of the public hooks used by add-ons (WP GPX Maps Pro): raise it only when a hook changes
@@ -620,6 +620,8 @@ function wpgpxmaps_handle_shortcodes( $attr, $content = '' ) {
 		$startend = 'true' !== get_option( 'wpgpxmaps_map_hide_start_end' );
 	}
 	$kmmarkers = (float) wpgpxmaps_findValue( $attr, 'kmmarkers', 'wpgpxmaps_map_km_markers', 0 );
+	/* Direction arrows along the track */
+	$arrows = filter_var( wpgpxmaps_findValue( $attr, 'arrows', 'wpgpxmaps_map_arrows', false ), FILTER_VALIDATE_BOOLEAN );
 
 	/* Soft edges: the map fades into the page. fadeedges="true", or the color of the page behind the map, e.g. "#f4f1ea" */
 	$fadeedges  = wpgpxmaps_findValue( $attr, 'fadeedges', 'wpgpxmaps_fade_edges', false );
@@ -1124,6 +1126,7 @@ function wpgpxmaps_handle_shortcodes( $attr, $content = '' ) {
 					colorData          : ' . wp_json_encode( array_values( $points_color ) ) . ',
 					startEnd           : ' . ( $startend ? 'true' : 'false' ) . ',
 					kmMarkers          : ' . wp_json_encode( max( 0, $kmmarkers ) ) . ',
+					arrows             : ' . ( $arrows ? 'true' : 'false' ) . ',
 					extra              : ' . wp_json_encode( $extra, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ',
 					color2             : "' . esc_js( $color_graph ) . '",
 					color3             : "' . esc_js( $color_graph_speed ) . '",
@@ -1710,6 +1713,7 @@ function wpgpxmaps_install_option() {
 		'wpgpxmaps_map_color_by' => '',
 		'wpgpxmaps_map_hide_start_end' => '',
 		'wpgpxmaps_map_km_markers' => '',
+		'wpgpxmaps_map_arrows' => '',
 		'wpgpxmaps_fade_edges' => '',
 		'wpgpxmaps_zoomonscrollwheel' => '',
 		'wpgpxmaps_show_waypoint' => '',
@@ -1801,6 +1805,7 @@ function wpgpxmaps_remove_option() {
 		'wpgpxmaps_map_color_by',
 		'wpgpxmaps_map_hide_start_end',
 		'wpgpxmaps_map_km_markers',
+		'wpgpxmaps_map_arrows',
 		'wpgpxmaps_fade_edges',
 		'wpgpxmaps_zoomonscrollwheel',
 		'wpgpxmaps_show_waypoint',

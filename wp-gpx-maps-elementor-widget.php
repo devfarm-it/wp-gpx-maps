@@ -170,6 +170,7 @@ class WPGPXMaps_Elementor_Widget extends Widget_Base {
 		);
 		$this->toggle( 'startend', __( 'Start / finish markers', 'wp-gpx-maps' ) );
 		$this->toggle( 'fadeedges', __( 'Soft edges (the map fades into the page)', 'wp-gpx-maps' ) );
+		$this->toggle( 'arrows', __( 'Direction arrows along the track', 'wp-gpx-maps' ) );
 		$this->select(
 			'kmmarkers',
 			__( 'Distance markers', 'wp-gpx-maps' ),

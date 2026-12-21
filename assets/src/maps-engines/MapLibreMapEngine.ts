@@ -1,4 +1,5 @@
 import { WPGPXMAPS } from '../Utils/Utils';
+import { addGlArrows } from '../Utils/Arrows';
 import * as maplibregl from 'maplibre-gl';
 import { ControlPosition, GeoJSONSource, IControl, LngLat, Map, Marker, StyleSpecification } from 'maplibre-gl';
 import * as turf from '@turf/turf';
@@ -303,6 +304,10 @@ export class MapLibreMapEngine implements MapEngine<Map> {
                     'line-width': 3
                 }
             });
+
+            if (this.otherParams?.arrows) {
+                addGlArrows(this.map);
+            }
 
             // 'style.load' runs again every time the style is changed: the route layer must be added again, the markers not
             if (this.markersAdded || !mapData.some(o => o != null)) {

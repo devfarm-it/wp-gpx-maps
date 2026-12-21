@@ -6,7 +6,7 @@ Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17.04
+Stable tag: 1.18.00
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,7 @@ The map code is loaded only on the pages that show a map, and every map starts w
 * **Several GPX files in one map** (`gpx="a.gpx,b.gpx"`), one color per file with a legend.
 * **Activities**: tag your routes as hiking, stroller-friendly, mountain bike, climbing, snowshoeing and more (or your own activities, each with an emoji icon). Every activity has its own page on the site, and the site search finds routes by activity.
 * **Soft edges**: the map can fade into the page instead of ending with a hard border (`fadeedges`).
-* Start / finish markers, **distance markers** every N km or miles, waypoints with popups, full screen, photos from NextGEN Gallery or from the images attached to the post.
+* Start / finish markers, **distance markers** every N km or miles, **direction arrows** along the track (`arrows`), waypoints with popups, full screen, photos from NextGEN Gallery or from the images attached to the post.
 
 = Charts =
 
@@ -136,6 +136,7 @@ The main ones (every attribute also has a default in the settings; `true` / `fal
 * **colorby**: `grade`, `speed`, `hr`, `elevation` or `none`.
 * **mlinecolor**: track color (several colors separated by spaces, one per track).
 * **kmmarkers**: distance marker every N km or miles; **startend**: start / finish markers.
+* **arrows**: `true` for direction arrows along the track.
 * **fadeedges**: `true` to fade the edges of the map into the page, or the color of the page behind the map, e.g. `#f4f1ea`.
 * **waypoints**, **startIcon**, **endIcon**, **currentIcon**, **waypointicon**, **zoomonscrollwheel**, **download**.
 * **showele**, **showspeed**, **showhr**, **showcad**, **showatemp**, **showgrade** and their colors **glinecolor**, **glinecolorspeed**, **glinecolorhr**, **glinecolorcad**, **glinecoloratemp**, **glinecolorgrade**.
@@ -198,6 +199,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 7. The GPX Map block in the block editor: live preview and options in the sidebar.
 
 == Changelog ==
+
+= 1.18.00 =
+* New: direction arrows along the track, to see which way a loop or an out-and-back route goes (`arrows="true"`, block, Elementor widget and settings). Leaflet, MapLibre and Mapbox
 
 = 1.17.04 =
 * Fix: the map no longer covers a sticky header or menu of the theme when the page scrolls (reported on the support forum). Full screen still covers the whole page, also on iPhone
@@ -599,6 +603,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 * nextgen gallery display bug fixes
 
 == Upgrade Notice ==
+
+= 1.18.00 =
+New option: direction arrows along the track.
 
 = 1.17.03 =
 Smoother maps with many tracks when the mouse moves over them; the Altitude chart option can be turned off again.

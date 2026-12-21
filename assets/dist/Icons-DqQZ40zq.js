@@ -189,5 +189,72 @@ var e = { Utils: {
 		let a = (e - r.grade) / (i.grade - r.grade);
 		return n(r.color, i.color, a);
 	}
-} }, t = (e) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${e}</svg>`), n = t("<path d=\"M9 3v27\" stroke=\"#4b5563\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M10 4h16l-4 5.5 4 5.5H10z\" fill=\"#dc2626\" stroke=\"#7f1d1d\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>"), r = t("<circle cx=\"16\" cy=\"16\" r=\"13\" fill=\"#2563eb\" fill-opacity=\"0.25\"/><circle cx=\"16\" cy=\"16\" r=\"7.5\" fill=\"#2563eb\" stroke=\"#fff\" stroke-width=\"3\"/>");
-export { n, e as r, r as t };
+} }, t = "wpgpxmaps-arrow", n = "wpgpxmaps-arrows", r = 100;
+function i(e) {
+	let t = document.createElement("canvas");
+	t.width = e, t.height = e;
+	let n = t.getContext("2d");
+	if (!n) return null;
+	let r = e / 24;
+	return n.lineCap = "round", n.lineJoin = "round", n.beginPath(), n.moveTo(8 * r, 5 * r), n.lineTo(16 * r, 12 * r), n.lineTo(8 * r, 19 * r), n.strokeStyle = "rgba(0,0,0,0.55)", n.lineWidth = 6 * r, n.stroke(), n.strokeStyle = "#ffffff", n.lineWidth = 3 * r, n.stroke(), n.getImageData(0, 0, e, e);
+}
+function a(e) {
+	if (e.getSource("route") && !e.getLayer(n)) {
+		if (!e.hasImage(t)) {
+			let n = i(48);
+			if (!n) return;
+			e.addImage(t, n, { pixelRatio: 2 });
+		}
+		e.addLayer({
+			id: n,
+			type: "symbol",
+			source: "route",
+			layout: {
+				"symbol-placement": "line",
+				"symbol-spacing": r,
+				"icon-image": t,
+				"icon-size": .75,
+				"icon-rotation-alignment": "map",
+				"icon-pitch-alignment": "map",
+				"icon-allow-overlap": !0,
+				"icon-ignore-placement": !0,
+				"icon-keep-upright": !1
+			}
+		});
+	}
+}
+var o = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5l8 7-8 7\" stroke=\"rgba(0,0,0,0.55)\" stroke-width=\"6\"/><path d=\"M8 5l8 7-8 7\" stroke=\"#fff\" stroke-width=\"3\"/></svg>";
+function s(e, t, n) {
+	let i = e.layerGroup().addTo(t), a = () => {
+		i.clearLayers();
+		let a = t.getZoom(), s = t.getPixelBounds().pad(.2), c = 0;
+		for (let l of n) {
+			let n = r / 2, u = l.length ? t.project(l[0], a) : null;
+			for (let d = 1; d < l.length && u; d++) {
+				let f = t.project(l[d], a), p = f.x - u.x, m = f.y - u.y, h = Math.sqrt(p * p + m * m);
+				for (; h > 0 && n <= h;) {
+					let l = n / h, d = e.point(u.x + p * l, u.y + m * l);
+					if (s.contains(d)) {
+						let n = Math.atan2(m, p) * 180 / Math.PI, r = e.divIcon({
+							className: "wpgpxmaps-arrow",
+							html: `<span style="display:block;transform:rotate(${n.toFixed(1)}deg)">${o}</span>`,
+							iconSize: [18, 18],
+							iconAnchor: [9, 9]
+						});
+						if (e.marker(t.unproject(d, a), {
+							icon: r,
+							interactive: !1,
+							keyboard: !1
+						}).addTo(i), ++c > 2e3) return;
+					}
+					n += r;
+				}
+				n -= h, u = f;
+			}
+		}
+	};
+	t.on("zoomend moveend", a), a();
+}
+// assets/src/Utils/Icons.ts
+var c = (e) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${e}</svg>`), l = c("<path d=\"M9 3v27\" stroke=\"#4b5563\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M10 4h16l-4 5.5 4 5.5H10z\" fill=\"#dc2626\" stroke=\"#7f1d1d\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>"), u = c("<circle cx=\"16\" cy=\"16\" r=\"13\" fill=\"#2563eb\" fill-opacity=\"0.25\"/><circle cx=\"16\" cy=\"16\" r=\"7.5\" fill=\"#2563eb\" stroke=\"#fff\" stroke-width=\"3\"/>");
+export { e as a, s as i, l as n, a as r, u as t };
