@@ -94,7 +94,7 @@
 	}
 
 	/*
-	 * The server-rendered map contains an inline module script: scripts added with innerHTML do not run,
+	 * The server-rendered map contains an inline script: scripts added with innerHTML do not run,
 	 * so every new one is copied into a real script element (also inside the editor iframe).
 	 * It waits until the preview stops changing: before WordPress 6.3 ServerSideRender mounts the same HTML
 	 * twice in a row, and running the copy of the first one too started two maps on the same elements.
@@ -112,10 +112,9 @@
 				timer = win.setTimeout( run, 100 );
 			};
 			const run = () => {
-				node.querySelectorAll( 'script[type="module"]:not([data-wpgpxmaps-done])' ).forEach( ( original ) => {
+				node.querySelectorAll( 'script.wpgpxmaps-start:not([data-wpgpxmaps-done])' ).forEach( ( original ) => {
 					original.setAttribute( 'data-wpgpxmaps-done', '1' );
 					const script = node.ownerDocument.createElement( 'script' );
-					script.type = 'module';
 					script.setAttribute( 'data-wpgpxmaps-done', '1' );
 					script.textContent = original.textContent;
 					original.after( script );

@@ -3,7 +3,7 @@
  * Plugin Name: WP GPX Maps – GPX, FIT & KML maps with elevation profile
  * Plugin URI: https://devfarm.it/
  * Description: Show your hikes, rides and runs from GPX, FIT, TCX or KML files on an interactive map with elevation profile, charts and route summary.
- * Version: 1.18.00
+ * Version: 1.18.01
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Bastianon Massimo
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Version of the plugin
  */
-define( 'WPGPXMAPS_CURRENT_VERSION', '1.18.00' );
+define( 'WPGPXMAPS_CURRENT_VERSION', '1.18.01' );
 
 /**
  * Version of the public hooks used by add-ons (WP GPX Maps Pro): raise it only when a hook changes
@@ -1082,6 +1082,11 @@ function wpgpxmaps_handle_shortcodes( $attr, $content = '' ) {
 	/* Text and structured data of the track, for screen readers, search engines and AI assistants */
 	$about = wpgpxmaps_track_about( $gpx, $gpx_list, $unit_of_measure, $attr, $r, true === $download || 'true' === $download );
 
+	/*
+	 * The script that starts the map is not a module: classic themes print the import map of WordPress in the footer,
+	 * and browsers with a single import map (Firefox) ignore it after the first module of the page, which breaks the
+	 * lightbox and the other interactive blocks. The map code is a module, imported after the page has loaded.
+	 */
 	$output = '
 		<div id="wpgpxmaps_' . esc_attr( $r ) . '" class="wpgpxmaps' . $fade_html . '"' . $fade_style . ( '' != $about['description'] ? ' role="figure" aria-describedby="wpgpxmaps_' . esc_attr( $r ) . '_description"' : '' ) . '>
 			<div id="map_' . esc_attr( $r ) . '_cont" style="width:' . esc_attr( $w ) . '; height:' . esc_attr( $mh ) . ';position:relative" >
@@ -1094,7 +1099,9 @@ function wpgpxmaps_handle_shortcodes( $attr, $content = '' ) {
 			' . $about['description'] . $about['structured_data'] . '
 		</div>
 		' . esc_html( $error ) . '
-		<script type="module">
+		<script class="wpgpxmaps-start">
+		(function() {
+		"use strict";
 		const wpgpxmapsStart_' . esc_js( $r ) . ' = async function() {
 
 			const { WPGPXMaps, loadMapEngine } = await import("' . esc_url( $module_url ) . '");
@@ -1205,7 +1212,7 @@ function wpgpxmaps_handle_shortcodes( $attr, $content = '' ) {
 		} else {
 			window.addEventListener("load", wpgpxmapsWhenVisible_' . esc_js( $r ) . ');
 		}
-
+		})();
 		</script>';
 
 	/* Print summary */
