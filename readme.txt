@@ -6,7 +6,7 @@ Tags: gpx, hiking, cycling, elevation profile, map
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.18.00
+Stable tag: 1.18.01
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -199,6 +199,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 7. The GPX Map block in the block editor: live preview and options in the sidebar.
 
 == Changelog ==
+
+= 1.18.01 =
+* Fix: with classic themes, a map on the page stopped the image lightbox and other interactive blocks of WordPress in browsers that accept a single import map, like Firefox (reported on the support forum). The script that starts the map is no longer a module
 
 = 1.18.00 =
 * New: direction arrows along the track, to see which way a loop or an out-and-back route goes (`arrows="true"`, block, Elementor widget and settings). Leaflet, MapLibre and Mapbox
@@ -603,6 +606,9 @@ WP GPX Maps Pro is a separate add-on, coming soon, for sites that publish routes
 * nextgen gallery display bug fixes
 
 == Upgrade Notice ==
+
+= 1.18.01 =
+Fixes the image lightbox of WordPress not opening in Firefox on pages with a map (classic themes).
 
 = 1.18.00 =
 New option: direction arrows along the track.
